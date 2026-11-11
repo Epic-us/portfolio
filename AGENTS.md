@@ -40,17 +40,11 @@ Build and publish a self-hosted portfolio for a systems analyst. The public site
 - The application and PostgreSQL were deployed and healthy. The app listens on server loopback `127.0.0.1:3000`; health endpoint: `http://127.0.0.1:3000/api/health`.
 - Containers: `systems-analyst-portfolio`, `systems-analyst-postgres`, plus optional `cloudflared` under the Compose profile `tunnel`.
 - Server `.env` already contains generated database/Payload secrets and the Cloudflare Tunnel token. Never display, copy into chat, or commit `.env`, passwords, private SSH keys, API tokens, or the tunnel token.
-- SSH private key on this Windows machine: `C:\Users\pcmai\.ssh\id_ed25519_portfolio`; never display or commit it.
-- Current blocker: the authorized key on the server is restricted to the old client IP `192.168.1.11`, while the Windows computer later received `192.168.1.7`. The user must log in with the server password and run:
-
-```bash
-sed -i 's/from="192\.168\.1\.11"/from="192.168.1.0\/24"/' ~/.ssh/authorized_keys
-```
-
-- After that, verify key access and update the deployment:
+- SSH private key on this Windows machine: `C:\Users\pcmai\.ssh\debserver_portfolio` (alias `ssh debserver-portfolio`); never display or commit it. Updated 2026-11-11: the old key `id_ed25519_portfolio` was removed from the server, and password login is disabled. See `SERVER-CHANGES.md`.
+- Verify key access and update the deployment:
 
 ```powershell
-ssh -i "C:\Users\pcmai\.ssh\id_ed25519_portfolio" -o IdentitiesOnly=yes -o BatchMode=yes gerard@192.168.1.16 "whoami"
+ssh -i "C:\Users\pcmai\.ssh\debserver_portfolio" -o IdentitiesOnly=yes -o BatchMode=yes gerard@192.168.1.16 "whoami"
 ```
 
 ```bash
