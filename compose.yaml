@@ -55,9 +55,14 @@ services:
     restart: unless-stopped
     profiles: ["tunnel"]
     command: tunnel --no-autoupdate --protocol http2 run
+    # Туннель ходит в Cloudflare через VPN (как у train_hard): напрямую из РФ
+    # соединения с Cloudflare рвутся каждые несколько минут -> ошибки 1033/502.
+    network_mode: "service:proxy"
     depends_on:
       portfolio:
         condition: service_healthy
+      proxy:
+        condition: service_started
     environment:
       TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
       TUNNEL_REGION: ${CLOUDFLARE_TUNNEL_REGION:-}
@@ -65,6 +70,25 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
+
+  # VPN (mihomo, TUN). Ключ в ./proxy/config.yaml (не в git), меняет его
+  # автозамена DEBIndicator (apply_key.py) — она же перезапускает proxy и туннель.
+  proxy:
+    image: metacubex/mihomo:v1.19.33
+    container_name: systems-analyst-proxy
+    restart: unless-stopped
+    profiles: ["tunnel"]
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./proxy/config.yaml:/root/.config/mihomo/config.yaml:ro
+    mem_limit: 128m
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
 
 volumes:
   postgres_data:

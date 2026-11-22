@@ -49,3 +49,16 @@
   `C:\Users\pcmai\.ssh`, список с описанием — `C:\Users\pcmai\.ssh\KEYS.md`.
 - **Проверено:** вход ключом работает, по паролю — «Permission denied (publickey)».
 
+
+### Туннель Cloudflare — через VPN (2026-11-23)
+- **Что было:** с 16.11 сайт то открывался, то нет, потом перестал совсем (Cloudflare: ошибки 1033 и 502).
+  Сам сайт на сервере работал. Туннель `cloudflared` подключался к Cloudflare напрямую из РФ (узел в Москве),
+  и соединения рвались каждые несколько минут. Свой VPN портфолио (`systems-analyst-proxy`) был выключен
+  с октября и удалён при уборке 09.11.
+- **Что сделано:** в `compose.yaml` добавлен сервис `proxy` (mihomo v1.19.33, ключ в `./proxy/config.yaml`, не в git),
+  `cloudflared` живёт в его сети (`network_mode: "service:proxy"`) — так же, как у train_hard.
+  Ключ VPN меняет автозамена DEBIndicator; она же перезапускает proxy и туннель.
+- **Запуск:** `docker compose --profile tunnel up -d proxy cloudflared`.
+- **Проверено:** туннель подключается через Амстердам, сайт 200; proxy → Telegram ок.
+- **Откат:** вернуть прежний `compose.yaml` (бэкап на сервере `/opt/debindicator/backups/2026-11-23_portfolio_compose.yaml`)
+  и `docker compose --profile tunnel up -d cloudflared`.
