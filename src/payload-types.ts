@@ -231,6 +231,9 @@ export interface Project {
         image: number | Media;
         caption?: string | null;
         description?: string | null;
+        /**
+         * На телефоне каждый экран занимает всю ширину.
+         */
         size: 'small' | 'medium' | 'wide';
         id?: string | null;
       }[]

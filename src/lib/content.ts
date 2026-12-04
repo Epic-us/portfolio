@@ -136,19 +136,29 @@ export async function getProjects(): Promise<PortfolioProject[]> {
 }
 
 export async function getProject(slug: string): Promise<PortfolioProject | null> {
+  const slugs = [slug];
+  if (/%[\da-f]{2}/i.test(slug)) {
+    try {
+      const decoded = decodeURIComponent(slug);
+      if (decoded !== slug) slugs.push(decoded);
+    } catch (error) {
+      if (!(error instanceof URIError)) throw error;
+    }
+  }
   const payload = await loadPayload();
-  if (!payload) return fallbackProjects.find((project) => project.slug === slug) ?? null;
+  if (!payload) return fallbackProjects.find((project) => slugs.includes(project.slug)) ?? null;
 
-  const { docs: [document] } = await payload.find({
+  const { docs } = await payload.find({
     collection: "projects",
     depth: 1,
     fallbackLocale: "en",
-    limit: 1,
+    limit: slugs.length,
     locale: "ru",
     overrideAccess: false,
     where: {
-      and: [{ slug: { equals: slug } }, { _status: { equals: "published" } }],
+      and: [{ slug: { in: slugs } }, { _status: { equals: "published" } }],
     },
   });
+  const document = docs.find((project) => project.slug === slug) ?? docs[0];
   return document ? mapProject(document) : null;
 }
