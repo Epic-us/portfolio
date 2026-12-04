@@ -3,6 +3,14 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
+FROM dependencies AS content-import
+ENV NODE_ENV=production
+ENV npm_config_cache=/tmp/npm-cache
+RUN mkdir -p /app/media && chown 1001:1001 /app/media
+COPY . .
+USER 1001:1001
+CMD ["npm", "run", "import:projects"]
+
 FROM node:24-alpine AS builder
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1

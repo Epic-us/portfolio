@@ -1,5 +1,7 @@
 .git
+.ssh
 .next
+media
 node_modules
 npm-debug.log
 .env
@@ -7,7 +9,10 @@ npm-debug.log
 .env.*.local
 README.md
 proxy
-.design
+.design/*
+!.design/projects-2026-preview/
+.design/projects-2026-preview/*
+!.design/projects-2026-preview/assets/
 *.tar.gz
 compose.before-*.yaml
 compose.region-test.yaml

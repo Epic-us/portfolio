@@ -49,6 +49,25 @@ services:
       retries: 3
       start_period: 30s
 
+  content-import:
+    profiles: ["content"]
+    build:
+      context: .
+      target: content-import
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET:?PAYLOAD_SECRET is required}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+    volumes:
+      - media_data:/app/media
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
   cloudflared:
     image: cloudflare/cloudflared@sha256:b269e8abd07a5bf6f3f4be65d5050b2174eca89c56a0241a8ff32a16aec454e4
     container_name: systems-analyst-cloudflared

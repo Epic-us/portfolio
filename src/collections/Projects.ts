@@ -1,4 +1,4 @@
-import type { CollectionConfig } from "payload";
+import { slugField, type CollectionConfig } from "payload";
 import { authenticated } from "@/access/authenticated";
 import { publishedOrAuthenticated } from "@/access/published-or-authenticated";
 import { Artifact } from "@/blocks/Artifact";
@@ -35,21 +35,23 @@ export const Projects: CollectionConfig = {
       required: true,
       localized: true,
     },
-    {
-      name: "slug",
-      label: "Адрес страницы",
-      type: "text",
-      required: true,
-      unique: true,
-      index: true,
-      admin: { position: "sidebar" },
-    },
+    slugField({
+      slugify: ({ valueToSlugify }) => valueToSlugify?.normalize("NFKC").toLowerCase()
+        .replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, ""),
+      overrides: (row) => ({
+        ...row,
+        fields: row.fields.map((field) => "name" in field && field.name === "slug"
+          ? { ...field, label: "Адрес страницы" }
+          : field),
+      }),
+    }),
     {
       name: "eyebrow",
       label: "Категория",
       type: "text",
       required: true,
       localized: true,
+      defaultValue: "Проект",
     },
     {
       name: "excerpt",
@@ -60,78 +62,88 @@ export const Projects: CollectionConfig = {
       maxLength: 260,
     },
     {
-      name: "caseStudy",
-      label: "Содержание кейса",
-      type: "group",
-      fields: [
+      type: "tabs",
+      tabs: [
         {
-          type: "tabs",
-          tabs: [
-        {
-          label: "Проблема",
+          label: "Описание",
           fields: [
             {
-              name: "problem",
-              label: "Исходная ситуация",
+              name: "description",
+              label: "Подробное описание",
               type: "textarea",
-              required: true,
               localized: true,
+            },
+            {
+              name: "collapseDescription",
+              label: "Показывать подробности по кнопке «Развернуть описание»",
+              type: "checkbox",
+              defaultValue: true,
             },
           ],
         },
         {
-          label: "Решение",
+          label: "Экраны",
           fields: [
             {
-              name: "solution",
-              label: "Что спроектировано",
-              type: "textarea",
-              required: true,
-              localized: true,
+              name: "screens",
+              type: "array",
+              labels: { singular: "Экран", plural: "Экраны" },
+              fields: [
+                {
+                  name: "image",
+                  label: "Изображение",
+                  type: "upload",
+                  relationTo: "media",
+                  required: true,
+                  filterOptions: {
+                    mimeType: { in: ["image/avif", "image/gif", "image/jpeg", "image/png", "image/webp"] },
+                  },
+                },
+                { name: "caption", label: "Подпись", type: "text", localized: true },
+                { name: "description", label: "Описание экрана", type: "textarea", localized: true },
+                {
+                  name: "size",
+                  label: "Размер на странице",
+                  type: "select",
+                  admin: { description: "На телефоне каждый экран занимает всю ширину." },
+                  required: true,
+                  defaultValue: "medium",
+                  options: [
+                    { label: "Малый · треть строки", value: "small" },
+                    { label: "Средний · половина строки", value: "medium" },
+                    { label: "Широкий · вся строка", value: "wide" },
+                  ],
+                },
+              ],
             },
           ],
         },
         {
-          label: "Роль",
+          label: "Дополнительно",
           fields: [
             {
-              name: "role",
-              label: "Моя зона ответственности",
-              type: "textarea",
-              required: true,
-              localized: true,
+              name: "caseStudy",
+              label: "Содержание кейса",
+              type: "group",
+              fields: [
+                { name: "problem", label: "Исходная ситуация", type: "textarea", localized: true },
+                { name: "solution", label: "Что спроектировано", type: "textarea", localized: true },
+                { name: "role", label: "Моя зона ответственности", type: "textarea", localized: true },
+              ],
             },
+            {
+              name: "skills",
+              label: "Навыки и технологии",
+              type: "relationship",
+              relationTo: "skills",
+              hasMany: true,
+            },
+            { name: "artifacts", label: "Артефакты", type: "blocks", blocks: [Artifact] },
+            { name: "cover", label: "Обложка", type: "upload", relationTo: "media" },
+            { name: "repoUrl", label: "GitHub", type: "text" },
+            { name: "demoUrl", label: "Демо / Figma", type: "text" },
           ],
         },
-          ],
-        },
-      ],
-    },
-    {
-      name: "skills",
-      label: "Навыки и технологии",
-      type: "relationship",
-      relationTo: "skills",
-      hasMany: true,
-      required: true,
-    },
-    {
-      name: "artifacts",
-      label: "Артефакты",
-      type: "blocks",
-      blocks: [Artifact],
-    },
-    {
-      name: "cover",
-      label: "Обложка",
-      type: "upload",
-      relationTo: "media",
-    },
-    {
-      type: "row",
-      fields: [
-        { name: "repoUrl", label: "GitHub", type: "text", admin: { width: "50%" } },
-        { name: "demoUrl", label: "Демо / Figma", type: "text", admin: { width: "50%" } },
       ],
     },
     {
@@ -144,6 +156,7 @@ export const Projects: CollectionConfig = {
           required: true,
           min: 2000,
           max: 2100,
+          defaultValue: () => new Date().getFullYear(),
           admin: { width: "33%" },
         },
         {

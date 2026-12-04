@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Проекты 2026 · IT Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top">IT Portfolio</a>
+      <nav aria-label="Разделы макета">
+        <a href="#tgshop">Избранные кейсы</a>
+        <a href="#archive">Другие 5 проектов</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="hero-wrap">
+      <section class="shell hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Портфолио · 2026</p>
+          <h1 id="page-title">Проекты за&nbsp;год</h1>
+        </div>
+        <p class="intro">Магазин в Telegram, сайт бронирования, мобильные приложения и инфраструктура для собственных сервисов.</p>
+      </section>
+    </div>
+    <nav class="shell project-index" aria-label="К проекту">
+      <ul>
+        <li><a href="#tgshop">TGshop</a></li>
+        <li><a href="#prague-rentals">Prague Rentals</a></li>
+        <li><a href="#cb-rates">CB Rates</a></li>
+        <li><a href="#clock">Clock</a></li>
+        <li><a href="#pills-watcher">Pills Watcher</a></li>
+        <li><a href="#debindicator">DEBIndicator</a></li>
+        <li><a href="#setupb2b">SetupB2B</a></li>
+        <li><a href="#train-hard">Train Hard</a></li>
+        <li><a href="#price-per-unit">Цена за единицу</a></li>
+        <li><a href="#ops">Ops</a></li>
+        <li><a href="#armchair-experts">Armchair Experts</a></li>
+      </ul>
+    </nav>
+    <section class="shell featured-cases" aria-label="Избранные кейсы">
+      <article class="feature" id="tgshop">
+        <header class="feature-intro">
+          <p class="status">Веб-магазин и Telegram Mini App</p>
+          <h2>TGshop</h2>
+          <p class="copy">
+            Магазин на сайте и в боте. Владелец полностью настраивает повседневную работу через админку. Можно
+            изменить витрину, оплату, доставку, промокоды, награду за игру и доступ сотрудников. Правки вступают в
+            силу без пересборки.
+          </p>
+          <p class="stack">React · Fastify · SQLite · grammY · Nginx · systemd</p>
+          <a class="external-link" href="https://t.me/TGshop121_bot">Бот @TGshop121_bot</a>
+        </header>
+        <section class="shop-orders case-detail">
+          <h3>От корзины до подтверждения оплаты</h3>
+          <p>
+            Покупатель выбирает товары, способ получения и оплату. Оператор видит состав, сумму и статус в одной
+            карточке и проводит проверку прямо из очереди заказов.
+          </p>
+          <figure class="shot">
+            <a class="shot-link" href="assets/tgshop-orders.webp">
+              <img
+                src="assets/tgshop-orders.webp" width="1040" height="663"
+                alt="Карточка тестового заказа с составом и кнопками подтверждения и отклонения оплаты"
+                loading="lazy"
+              />
+              <span class="sr-only">Увеличить изображение</span>
+            </a>
+            <figcaption>Проверка оплаты тестового заказа</figcaption>
+          </figure>
+        </section>
+        <div class="feature-story">
+          <h3 class="group-title">Управление магазином</h3>
+          <div class="shop-functions">
+            <section class="shop-function">
+              <div class="case-detail">
+                <h4>Каталог</h4>
+                <p>
+                  Владелец добавляет товары и фотографии, меняет описание, цену и видимость. Витрина сайта и Mini
+                  App получают один каталог.
+                </p>
+              </div>
+              <figure class="shot">
+                <a class="shot-link" href="assets/tgshop-catalog.webp">
+                  <img
+                    src="assets/tgshop-catalog.webp" width="716" height="759"
+                    alt="Редактор товаров с ценами и видимостью позиций"
+                    loading="lazy"
+                  />
+                  <span class="sr-only">Увеличить изображение</span>
+                </a>
+                <figcaption>Редактор каталога</figcaption>
+              </figure>
+            </section>
+            <section class="shop-function">
+              <div class="case-detail">
+                <h4>Чат по заказу</h4>
+                <p>
+                  Покупатель пишет боту, оператор отвечает из карточки заказа, а ответ приходит в Telegram.
+                  Переписка остаётся привязана к заказу, поэтому смена оператора сохраняет контекст.
+                </p>
+              </div>
+              <figure class="shot">
+                <a class="shot-link" href="assets/tgshop-chat.webp">
+                  <img
+                    src="assets/tgshop-chat.webp" width="684" height="317"
+                    alt="Переписка с покупателем в карточке заказа"
+                    loading="lazy"
+                  />
+                  <span class="sr-only">Увеличить изображение</span>
+                </a>
+                <figcaption>Переписка в карточке заказа</figcaption>
+              </figure>
+            </section>
+            <section class="shop-function">
+              <div class="case-detail">
+                <h4>Оплата</h4>
+                <p>
+                  В настройках можно добавлять, менять и отключать способы оплаты и реквизиты. Оператор подтверждает
+                  или отклоняет оплату в админке либо в Telegram, а клиент видит обновлённый статус.
+                </p>
+              </div>
+              <figure class="shot">
+                <a class="shot-link" href="assets/tgshop-payment.webp">
+                  <img
+                    src="assets/tgshop-payment.webp" width="716" height="533"
+                    alt="Список способов оплаты и форма редактирования реквизитов"
+                    loading="lazy"
+                  />
+                  <span class="sr-only">Увеличить изображение</span>
+                </a>
+                <figcaption>Настройки способов оплаты</figcaption>
+              </figure>
+            </section>
+            <section class="shop-function">
+              <div class="case-detail">
+                <h4>Доставка и самовывоз</h4>
+                <p>
+                  Владелец задаёт стоимость доставки и отдельные инструкции для курьера и самовывоза. Покупатель
+                  видит соответствующие условия при оформлении, а сервер учитывает тариф в расчёте.
+                </p>
+              </div>
+              <figure class="shot">
+                <a class="shot-link" href="assets/tgshop-delivery.webp">
+                  <img
+                    src="assets/tgshop-delivery.webp" width="716" height="453"
+                    alt="Поля тарифа доставки и инструкций для доставки и самовывоза"
+                    loading="lazy"
+                  />
+                  <span class="sr-only">Увеличить изображение</span>
+                </a>
+                <figcaption>Настройки доставки и самовывоза</figcaption>
+              </figure>
+            </section>
+            <section class="shop-function">
+              <div class="case-detail">
+                <h4>Промокоды</h4>
+                <p>
+                  Скидку можно задать суммой или процентом на корзину либо доставку. Владелец настраивает
+                  минимальную сумму, срок, число активаций и ограничение на покупателя. Сервер проверяет эти правила
+                  при оформлении.
+                </p>
+              </div>
+              <figure class="shot">
+                <a class="shot-link" href="assets/tgshop-promos.webp">
+                  <img
+                    src="assets/tgshop-promos.webp" width="684" height="788"
+                    alt="Форма создания промокода с областью скидки и ограничениями"
+                    loading="lazy"
+                  />
+                  <span class="sr-only">Увеличить изображение</span>
+                </a>
+                <figcaption>Правила и лимиты промокода</figcaption>
+              </figure>
+            </section>
+            <section class="shop-function">
+              <div class="case-detail">
+                <h4>Награда за игру</h4>
+                <p>
+                  В настройках задаются порог и отдельный промокод. Например, магазин выдаёт скидку за 50 очков и
+                  ограничивает её одним применением на покупателя.
+                </p>
+              </div>
+              <figure class="shot">
+                <a class="shot-link" href="assets/tgshop-promo-game.webp">
+                  <img
+                    src="assets/tgshop-promo-game.webp" width="716" height="1097"
+                    alt="Настройки порога очков, промокода и лимитов игровой награды"
+                    loading="lazy"
+                  />
+                  <span class="sr-only">Увеличить изображение</span>
+                </a>
+                <figcaption>Условия игровой награды</figcaption>
+              </figure>
+            </section>
+            <section class="shop-function">
+              <div class="case-detail">
+                <h4>Витрина сайта</h4>
+                <p>
+                  Из админки меняются название, описание магазина, ответы на частые вопросы и контактные ссылки.
+                  Владелец может обновить условия и тексты сразу.
+                </p>
+              </div>
+              <figure class="shot">
+                <a class="shot-link" href="assets/tgshop-site.webp">
+                  <img
+                    src="assets/tgshop-site.webp" width="716" height="775"
+                    alt="Форма редактирования названия магазина, описания и контактов"
+                    loading="lazy"
+                  />
+                  <span class="sr-only">Увеличить изображение</span>
+                </a>
+                <figcaption>Настройки витрины</figcaption>
+              </figure>
+            </section>
+            <section class="shop-function">
+              <div class="case-detail">
+                <h4>Команда и журнал действий</h4>
+                <p>
+                  Роли владельца, администратора и оператора ограничивают доступ к настройкам, заказам и составу
+                  команды. Журнал помогает выяснить, кто выполнял действия в админке.
+                </p>
+              </div>
+              <figure class="shot">
+                <a class="shot-link" href="assets/tgshop-team.webp">
+                  <img
+                    src="assets/tgshop-team.webp" width="716" height="978"
+                    alt="Экран команды с ролями сотрудников и журналом действий"
+                    loading="lazy"
+                  />
+                  <span class="sr-only">Увеличить изображение</span>
+                </a>
+                <figcaption>Роли и доступ сотрудников</figcaption>
+              </figure>
+            </section>
+            <section class="shop-function">
+              <div class="case-detail">
+                <h4>Пожелания в печенье</h4>
+                <p>
+                  Владелец задаёт список фраз в настройках. После отметки об оплате покупатель открывает печенье, а
+                  выбранное пожелание сохраняется в заказе.
+                </p>
+              </div>
+              <figure class="shot">
+                <a class="shot-link" href="assets/tgshop-fortune-settings.webp">
+                  <img
+                    src="assets/tgshop-fortune-settings.webp" width="716" height="440"
+                    alt="Поле со списком пожеланий и подсказкой по настройке"
+                    loading="lazy"
+                  />
+                  <span class="sr-only">Увеличить изображение</span>
+                </a>
+                <figcaption>Настройки печенья с предсказанием</figcaption>
+              </figure>
+            </section>
+            <section class="shop-function">
+              <div class="case-detail">
+                <h4>Посетители магазина</h4>
+                <p>
+                  Владелец видит визиты из бота и Mini App и может выбрать посетителей без оплаченных заказов. Так можно подобрать аудиторию для адресной акции.
+                </p>
+              </div>
+              <figure class="shot">
+                <a class="shot-link" href="assets/tgshop-visitors.webp"
+                  ><img
+                    src="assets/tgshop-visitors.webp" width="744" height="574"
+                    alt="Список тестовых посетителей с фильтром заказов и числом визитов"
+                    loading="lazy"
+                  /><span class="sr-only">Увеличить изображение</span></a
+                >
+                <figcaption>Фильтр посетителей без оплаты</figcaption>
+              </figure>
+            </section>
+          </div>
+          <div class="shop-interactions">
+            <section class="shop-function">
+              <div class="case-detail">
+                <h3>Зимняя игра</h3>
+                <p>
+                  В зимней версии Santa’s Catch Дед Мороз ловит снежинки и подарки. Игровая механика общая, а
+                  оформление и тексты можно заменить отдельно.
+                </p>
+              </div>
+              <figure class="shot">
+                <a class="shot-link" href="assets/tgshop-game.webp">
+                  <img
+                    src="assets/tgshop-game.webp" width="460" height="710"
+                    alt="Дед Мороз, снежинки и подарки на зимнем игровом поле"
+                    loading="lazy"
+                  />
+                  <span class="sr-only">Увеличить изображение</span>
+                </a>
+                <figcaption>Santa’s Catch</figcaption>
+              </figure>
+            </section>
+            <section class="shop-function">
+              <div class="case-detail">
+                <h3>Печенье после оплаты</h3>
+                <p>
+                  Первое нажатие надламывает печенье, второе открывает записку. Покупатель может перечитать её в
+                  заказе.
+                </p>
+              </div>
+              <figure class="shot">
+                <a class="shot-link" href="assets/tgshop-cookie.webp">
+                  <img
+                    src="assets/tgshop-cookie.webp" width="460" height="680"
+                    alt="Раскрытая записка с пожеланием рядом с печеньем"
+                    loading="lazy"
+                  />
+                  <span class="sr-only">Увеличить изображение</span>
+                </a>
+                <figcaption>Открытое предсказание</figcaption>
+              </figure>
+            </section>
+          </div>
+          <div class="shop-technical">
+            <section class="case-detail">
+              <h3>Единая логика сайта и Mini App</h3>
+              <p>
+                React использует общий клиентский интерфейс. Fastify пересчитывает сумму, проверяет скидки и права.
+                На сайте вход подтверждается кодом из Telegram, а в Mini App сервер проверяет подпись Telegram. Это
+                даёт единый каталог и одинаковые правила заказа в обоих каналах.
+              </p>
+            </section>
+            <section class="case-detail">
+              <h3>Автоматизированное развёртывание</h3>
+              <p>
+                Скрипт на Debian устанавливает зависимости, собирает витрину, настраивает Nginx и запускает
+                приложение как службу systemd. В конце он проверяет доступность API и настраивает ежедневный бэкап
+                SQLite и загрузок. Домен, HTTPS и секреты задаёт оператор. Единая процедура сокращает ручную
+                настройку новой инсталляции и упрощает восстановление на другом сервере.
+              </p>
+            </section>
+          </div>
+        </div>
+      </article>
+      <article class="case" id="prague-rentals">
+        <header class="case-intro">
+          <p class="status">Прямое бронирование · проект с заказчиком</p>
+          <h2>Prague Rentals</h2>
+          <p class="copy">
+            Сайт для прямого бронирования апартаментов в Праге. Гость проходит путь от выбора квартиры до
+            подтверждения брони, а управляющий ведёт цены и занятость по каждому объекту.
+          </p>
+          <p class="stack">React · TypeScript · Express · SQLite · iCal</p>
+        </header>
+        <div class="case-media case-media--wide">
+          <figure class="shot">
+            <a class="shot-link" href="assets/prague-rentals.webp">
+              <img
+                src="assets/prague-rentals.webp" width="1180" height="720"
+                alt="Фотографии и параметры демонстрационного апартамента"
+                loading="lazy"
+              />
+              <span class="sr-only">Увеличить изображение</span>
+            </a>
+            <figcaption>Карточка апартамента</figcaption>
+          </figure>
+          <figure class="shot">
+            <a class="shot-link" href="assets/prague-calendar.webp">
+              <img
+                src="assets/prague-calendar.webp" width="785" height="1035"
+                alt="Календарь с выбранными датами и итоговой ценой проживания"
+                loading="lazy"
+              />
+              <span class="sr-only">Увеличить изображение</span>
+            </a>
+            <figcaption>Выбор дат и расчёт цены</figcaption>
+          </figure>
+          <figure class="shot">
+            <a class="shot-link" href="assets/prague-admin.webp">
+              <img
+                src="assets/prague-admin.webp" width="785" height="435"
+                alt="Панель управляющего с формами занятости и сезонных тарифов"
+                loading="lazy"
+              />
+              <span class="sr-only">Увеличить изображение</span>
+            </a>
+            <figcaption>Закрытые даты и сезонные цены</figcaption>
+          </figure>
+        </div>
+        <div class="case-details">
+          <section class="case-detail">
+            <h3>Бронирование для гостя</h3>
+            <p>
+              Календарь показывает свободные даты и минимальный срок. После выбора дат и услуг гость видит итоговую
+              стоимость. Подтверждение и статус доступны в личном кабинете. Интерфейс и карточки объектов
+              поддерживают шесть языков.
+            </p>
+          </section>
+          <section class="case-detail">
+            <h3>Работа управляющего</h3>
+            <p>
+              Для каждой квартиры задаются сезонные тарифы, закрытые даты и способ подтверждения. Ручной режим
+              оставляет решение за управляющим. Автоматический подтверждает подходящую заявку сразу.
+            </p>
+          </section>
+          <section class="case-detail">
+            <h3>Согласованность между каналами</h3>
+            <p>
+              Чтобы объявления в разных каналах показывали согласованные даты, iCal импортирует занятость из Airbnb
+              и Booking.com и позволяет передавать туда закрытые даты. При создании брони сервер снова проверяет
+              даты и пересчитывает цену. Ключ запроса защищает от дублей при повторной отправке.
+            </p>
+          </section>
+        </div>
+      </article>
+      <article class="case" id="cb-rates">
+        <header class="case-intro">
+          <p class="status">Мобильное приложение</p>
+          <h2>CB Rates</h2>
+          <p class="copy">
+            Конвертер для поездок и расчётов в нескольких валютах. Источник и дата курса видны рядом со значением,
+            поэтому результат проще проверить и сопоставить с другой публикацией.
+          </p>
+          <p class="stack">Expo · React Native · TypeScript · Cloudflare Workers</p>
+        </header>
+        <div class="case-media case-media--phones">
+          <figure class="shot">
+            <a class="shot-link" href="assets/cb-rates.webp">
+              <img src="assets/cb-rates.webp" width="390" height="720" alt="Сумма и её эквиваленты в выбранных валютах" loading="lazy" />
+              <span class="sr-only">Увеличить изображение</span>
+            </a>
+            <figcaption>Конвертер</figcaption>
+          </figure>
+          <figure class="shot">
+            <a class="shot-link" href="assets/cb-compare.webp">
+              <img
+                src="assets/cb-compare.webp" width="390" height="720"
+                alt="Одна валютная пара в представлении сравнения центральных банков"
+                loading="lazy"
+              />
+              <span class="sr-only">Увеличить изображение</span>
+            </a>
+            <figcaption>Сравнение ЦБ</figcaption>
+          </figure>
+          <figure class="shot">
+            <a class="shot-link" href="assets/cb-history.webp">
+              <img
+                src="assets/cb-history.webp" width="390" height="795"
+                alt="График USD к RUB за три месяца на демонстрационных данных"
+                loading="lazy"
+              />
+              <span class="sr-only">Увеличить изображение</span>
+            </a>
+            <figcaption>История курса</figcaption>
+          </figure>
+        </div>
+        <div class="case-details">
+          <section class="case-detail">
+            <h3>Повседневный расчёт</h3>
+            <p>
+              Пользователь вводит сумму один раз, получает эквиваленты в выбранных валютах и копирует значение
+              касанием. Одну пару можно сравнить по данным Банка России, ЧНБ, ЕЦБ и ФРС, а динамику посмотреть за
+              месяц, три месяца или год.
+            </p>
+          </section>
+          <section class="case-detail">
+            <h3>Общий формат для четырёх источников</h3>
+            <p>
+              Cloudflare Worker нормализует таблицы и кеширует ответы. Приложение рассчитывает кросс-курс из ставок
+              одного банка. Так можно сравнивать источники в одном интерфейсе, даже если у них разные базовые валюты
+              и даты публикации.
+            </p>
+          </section>
+          <section class="case-detail">
+            <h3>Доступ в дороге</h3>
+            <p>
+              Приложение проверяет даты и сохраняет последний корректный снимок для каждого банка. При потере связи
+              конвертация продолжает работать по сохранённой таблице с датой курса.
+            </p>
+          </section>
+        </div>
+      </article>
+      <article class="case" id="clock">
+        <header class="case-intro">
+          <p class="status">Android-приложение</p>
+          <h2>Clock</h2>
+          <p class="copy">
+            Я начал с интерактивной карты закатов. Из неё выросли мировые часы, будильники с заданиями, таймеры,
+            секундомер и режим сна.
+          </p>
+          <p class="stack">Flutter · Dart · Kotlin · Android AlarmManager</p>
+        </header>
+        <div class="case-media case-media--hybrid">
+          <figure class="shot">
+            <a class="shot-link" href="assets/clock-map.webp">
+              <img
+                src="assets/clock-map.webp" width="1100" height="660"
+                alt="Интерактивная карта мира с границей дня и ночи"
+                loading="lazy"
+              />
+              <span class="sr-only">Увеличить изображение</span>
+            </a>
+            <figcaption>Карта сумерек · авторский прототип</figcaption>
+          </figure>
+          <figure class="shot">
+            <a class="shot-link" href="assets/clock-alarm.webp">
+              <img
+                src="assets/clock-alarm.webp" width="414" height="868"
+                alt="Главные часы и список будильников с заданиями"
+                loading="lazy"
+              />
+              <span class="sr-only">Увеличить изображение</span>
+            </a>
+            <figcaption>Будильники · авторский прототип</figcaption>
+          </figure>
+          <figure class="shot">
+            <a class="shot-link" href="assets/clock-cities.webp">
+              <img
+                src="assets/clock-cities.webp" width="414" height="868"
+                alt="Карта часовых поясов и список времени по городам"
+                loading="lazy"
+              />
+              <span class="sr-only">Увеличить изображение</span>
+            </a>
+            <figcaption>Мировое время · авторский прототип</figcaption>
+          </figure>
+        </div>
+        <div class="case-details">
+          <section class="case-detail">
+            <h3>Планирование между часовыми поясами</h3>
+            <p>
+              Карта показывает, где сейчас день, сумерки или ночь. Можно сохранить нужные города и быстро подобрать
+              время для звонка. Геоданные и поиск городов поставляются вместе с приложением, поэтому карта работает
+              офлайн.
+            </p>
+          </section>
+          <section class="case-detail">
+            <h3>Подъём, работа и отдых</h3>
+            <p>
+              Повторяющийся сигнал можно привязать к заданию, например к математике, шагам или сканированию кода.
+              Сценарный таймер ведёт по последовательности интервалов, секундомер сохраняет круги, а звуки для сна
+              выключаются по таймеру или при звонке.
+            </p>
+          </section>
+          <section class="case-detail">
+            <h3>Нативный сигнал Android</h3>
+            <p>
+              Flutter рисует карту и вычисляет границу дня и ночи по положению Солнца. Kotlin назначает сигнал
+              средствами Android, отвечает за звонок на заблокированном экране и восстановление расписания после
+              перезагрузки.
+            </p>
+          </section>
+        </div>
+      </article>
+      <article class="case" id="pills-watcher">
+        <header class="case-intro">
+          <p class="status">Мобильное приложение · MVP</p>
+          <h2>Pills Watcher</h2>
+          <p class="copy">
+            Личный учёт приёмов и запасов лекарств. В одном сценарии можно запланировать курс, отреагировать на
+            напоминание и понять, когда пора пополнить запас.
+          </p>
+          <p class="stack">Flutter · Dart · Drift / SQLite · Kotlin</p>
+        </header>
+        <div class="case-media case-media--phones">
+          <figure class="shot">
+            <a class="shot-link" href="assets/pills-today.webp">
+              <img
+                src="assets/pills-today.webp" width="415" height="1115"
+                alt="Ближайший приём и действия с ним на тёмном экране"
+                loading="lazy"
+              />
+              <span class="sr-only">Увеличить изображение</span>
+            </a>
+            <figcaption>Сегодня · авторский прототип</figcaption>
+          </figure>
+          <figure class="shot">
+            <a class="shot-link" href="assets/pills-snooze.webp">
+              <img
+                src="assets/pills-snooze.webp" width="415" height="1115"
+                alt="Приём отложен на десять минут, экран показывает новое время"
+                loading="lazy"
+              />
+              <span class="sr-only">Увеличить изображение</span>
+            </a>
+            <figcaption>Перенос · авторский прототип</figcaption>
+          </figure>
+          <figure class="shot">
+            <a class="shot-link" href="assets/pills-progress.webp">
+              <img
+                src="assets/pills-progress.webp" width="415" height="1115"
+                alt="После подтверждения отмечена принятая доза и обновлён прогресс"
+                loading="lazy"
+              />
+              <span class="sr-only">Увеличить изображение</span>
+            </a>
+            <figcaption>Прогресс · авторский прототип</figcaption>
+          </figure>
+        </div>
+        <div class="case-details">
+          <section class="case-detail">
+            <h3>Расписание и история</h3>
+            <p>
+              График задаётся по дням недели или с повтором через заданное число дней. В уведомлении можно
+              подтвердить, отложить или пропустить приём. Экран «Сегодня» показывает ближайшее действие и прогресс,
+              история сохраняет принятые и пропущенные дозы.
+            </p>
+          </section>
+          <section class="case-detail">
+            <h3>Запас по фактическим приёмам</h3>
+            <p>
+              Подтверждённая доза уменьшает остаток. Прогноз учитывает количество будущих доз по расписанию и
+              предупреждает, когда запас подходит к заданному порогу. Пополнение и ручные корректировки записываются
+              в журнал.
+            </p>
+          </section>
+          <section class="case-detail">
+            <h3>Точные напоминания и локальные данные</h3>
+            <p>
+              SQLite через Drift сохраняет историю на устройстве. Статус приёма и списание меняются одной
+              транзакцией, а повторное подтверждение защищено от повторного списания. Kotlin отвечает за нативные
+              сигналы Android и восстановление напоминаний после перезагрузки.
+            </p>
+          </section>
+        </div>
+      </article>
+      <article class="case" id="debindicator">
+        <header class="case-intro">
+          <p class="status">Эксплуатация собственного Debian-сервера</p>
+          <h2>DEBIndicator</h2>
+          <p class="copy">
+            Я самостоятельно развернул Debian-сервер для своих проектов и собрал инструменты для мониторинга,
+            диагностики и резервного копирования.
+          </p>
+          <p class="stack">
+            Debian · Docker Compose · Uptime Kuma · systemd · Python · Cloudflare Workers · Telegram
+          </p>
+        </header>
+        <div class="case-media case-media--solo">
+          <figure class="shot">
+            <a class="shot-link" href="assets/debindicator-alerts.webp">
+              <img
+                src="assets/debindicator-alerts.webp" width="580" height="394"
+                alt="Уведомления о пропаже сигнала от сервера и его восстановлении"
+                loading="lazy"
+              />
+              <span class="sr-only">Увеличить изображение</span>
+            </a>
+            <figcaption>Инцидент и восстановление · локальная демонстрация</figcaption>
+          </figure>
+        </div>
+        <div class="case-details">
+          <section class="case-detail">
+            <h3>Локализация сбоев</h3>
+            <p>
+              Uptime Kuma отдельно проверяет сайт, доступность в локальной сети и состояние контейнеров. Это
+              помогает понять, где искать сбой. Внешний Worker ждёт сигнал от сервера и уведомляет в Telegram даже
+              при отключении площадки. Он также сообщает о восстановлении.
+            </p>
+          </section>
+          <section class="case-detail">
+            <h3>Действия оператора</h3>
+            <p>
+              Из Telegram можно запросить состояние проекта и свежие логи, а для разрешённых сервисов запустить
+              перезапуск с подтверждением. Поддержка получает один сценарий от тревоги до первичной диагностики.
+            </p>
+          </section>
+          <section class="case-detail">
+            <h3>Проверяемые резервные копии</h3>
+            <p>
+              Задания systemd по расписанию копируют базы и файлы проектов. Скрипт проверяет результат и ведёт
+              отдельную ротацию дневных и недельных копий. Статус бэкапа виден в мониторинге.
+            </p>
+          </section>
+        </div>
+      </article>
+    </section>
+    <section class="shell archive" id="archive" aria-labelledby="archive-title">
+      <h2 id="archive-title">Другие проекты</h2>
+<article class="archive-row" id="setupb2b">
+        <header class="row-title">
+          <h3>SetupB2B</h3>
+          <p class="status concept">В разработке</p>
+        </header>
+        <div class="row-content">
+          <p class="row-summary">Незавершённая платформа для малого бизнеса, который принимает заказы в переписке. Первый сценарий — кондитерские, работающие на предзаказ.</p>
+            <div class="case-details">
+              <section class="case-detail">
+                <h4>Функции</h4>
+                <ul class="points">
+                <li>Покупатель собирает изделие с опциями, видит доступные даты и получает ссылку для отслеживания заказа.</li>
+                <li>Кондитер видит, что готовить сегодня и завтра, ведёт товары, календарь производства, клиентов и предоплаты.</li>
+              </ul>
+              </section>
+              <section class="case-detail">
+                <h4>Техническое решение</h4>
+                <p>Товары занимают разный объём дневной загрузки. И календарь, и серверная проверка заказа используют одно правило ёмкости кухни. Витрина на Next.js и кабинет обращаются к общему API на Fastify. PostgreSQL хранит данные отдельных магазинов.</p>
+              </section>
+            </div>
+        <p class="stack">TypeScript · Next.js · Fastify · PostgreSQL</p>
+        </div>
+      </article>
+<article class="archive-row" id="train-hard">
+        <header class="row-title">
+          <h3>Train Hard</h3>
+          <p class="status concept">В разработке</p>
+        </header>
+        <div class="row-content">
+          <p class="row-summary">Незавершённый форк SetupB2B для тренеров и их клиентов. Сценарий заказа заменён записью на тренировку.</p>
+            <div class="case-details">
+              <section class="case-detail">
+                <h4>Функции</h4>
+                <ul class="points">
+                <li>Клиент открывает Mini App из бота, выбирает место и свободное время. Запись подтверждается автоматически, отменить её может любая сторона.</li>
+                <li>Тренер задаёт недельное расписание и исключения, работает с календарём и постоянными клиентами, отвечает в чате и отмечает оплату.</li>
+              </ul>
+              </section>
+              <section class="case-detail">
+                <h4>Техническое решение</h4>
+                <p>Проверку данных входа Telegram выполняет Fastify API. Расчёт свободных слотов выделен в общий TypeScript-модуль, а записи и настройки расписания хранятся в PostgreSQL.</p>
+              </section>
+            </div>
+        <p class="stack">React · TypeScript · Fastify · PostgreSQL · Telegram</p>
+        </div>
+      </article>
+<article class="archive-row" id="price-per-unit">
+        <header class="row-title">
+          <h3>Цена за единицу</h3>
+          <p class="status">Рабочий прототип</p>
+        </header>
+        <div class="row-content">
+          <p class="row-summary">Инструмент для покупателей, которые сравнивают упаковки разного объёма. Рабочий прототип проверен на сайтах «Пятёрочки» и «Перекрёстка».</p>
+            <div class="case-details">
+              <section class="case-detail">
+                <h4>Функции</h4>
+                <ul class="points">
+                <li>В карточках появилась цена за единицу товара. Для штучных товаров она показана за штуку, для жидкостей — за литр. Для весовых товаров цена рассчитывается за килограмм, а на бейдже показан эквивалент за 100 г. Каталог можно сортировать по удельной цене и возвращать исходный порядок.</li>
+                <li>Доступен как расширение Chrome и как пользовательский скрипт.</li>
+              </ul>
+              </section>
+              <section class="case-detail">
+                <h4>Техническое решение</h4>
+                <p>Скрипт находит карточки по структуре страницы и ценовой микроразметке, использует текст как запасной источник, распознаёт фасовку и пересчитывает цену. При изменении каталога данные обновляются.</p>
+              </section>
+            </div>
+        <p class="stack">JavaScript · Chrome Extension · Userscript</p>
+        <a class="external-link" href="https://github.com/Epic-us/price-per-unit">Репозиторий на GitHub</a>
+        <div class="price-unit-gallery">
+          <figure class="shot">
+            <a class="shot-link" href="assets/price-per-unit-5ka-home.webp" aria-label="Увеличить скриншот подборки товаров">
+              <img src="assets/price-per-unit-5ka-home.webp" width="716" height="317" alt="Подборка «Пятёрочки» с фотографиями товаров и ценой за 100 г на каждой карточке" loading="lazy">
+            </a>
+            <figcaption>«Пятёрочка» · подборка товаров. Четыре фотографии восстановлены для иллюстрации.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a class="shot-link" href="assets/price-per-unit-5ka-breakfasts.webp" aria-label="Увеличить скриншот категории «Завтраки»">
+              <img src="assets/price-per-unit-5ka-breakfasts.webp" width="709" height="594" alt="Восемь товаров категории «Завтраки» с фотографиями и бейджами цены за 100 г" loading="lazy">
+            </a>
+            <figcaption>«Пятёрочка» · категория «Завтраки»</figcaption>
+          </figure>
+        </div>
+        </div>
+      </article>
+<article class="archive-row" id="ops">
+        <header class="row-title">
+          <h3>Ops</h3>
+          <p class="status">Инфраструктура</p>
+        </header>
+        <div class="row-content">
+          <p class="row-summary">Внутренние инструменты для установки и сопровождения собственных приложений.</p>
+            <div class="case-details">
+              <section class="case-detail">
+                <h4>Функции</h4>
+                <ul class="points">
+                <li>Помогают повторять установку и обновление приложений по одной процедуре.</li>
+              </ul>
+              </section>
+              <section class="case-detail">
+                <h4>Техническое решение</h4>
+                <p>Описания развёртывания отделены от закрытых настроек. Служебные данные хранятся в зашифрованном виде.</p>
+              </section>
+            </div>
+        </div>
+      </article>
+<article class="archive-row" id="armchair-experts">
+        <header class="row-title">
+          <h3>Armchair Experts</h3>
+          <p class="status concept">Эксперимент</p>
+        </header>
+        <div class="row-content">
+          <p class="row-summary">Сатирическая визуализация спора о том, насколько экономика страны сопоставима со штатом США.</p>
+            <div class="case-details">
+              <section class="case-detail">
+                <h4>Функции</h4>
+                <ul class="points">
+                <li>Можно выбрать страну, посмотреть сопоставление по показателям и увидеть год и источник данных.</li>
+              </ul>
+              </section>
+              <section class="case-detail">
+                <h4>Техническое решение</h4>
+                <p>Скрипт собирает открытые статистические ряды и сводит их в подготовленный набор данных. Статическая страница читает этот набор для визуализации.</p>
+              </section>
+            </div>
+        <p class="stack">JavaScript · Статический сайт</p>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer class="footer"><p class="shell">Пробный макет раздела · скриншоты с демонстрационными данными</p></footer>
+</body>
+</html>

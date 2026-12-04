@@ -217,15 +217,30 @@ export interface Skill {
 export interface Project {
   id: number;
   title: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
   slug: string;
   eyebrow: string;
   excerpt: string;
-  caseStudy: {
-    problem: string;
-    solution: string;
-    role: string;
+  description?: string | null;
+  collapseDescription?: boolean | null;
+  screens?:
+    | {
+        image: number | Media;
+        caption?: string | null;
+        description?: string | null;
+        size: 'small' | 'medium' | 'wide';
+        id?: string | null;
+      }[]
+    | null;
+  caseStudy?: {
+    problem?: string | null;
+    solution?: string | null;
+    role?: string | null;
   };
-  skills: (number | Skill)[];
+  skills?: (number | Skill)[] | null;
   artifacts?:
     | {
         artifactType: 'architecture' | 'api' | 'process' | 'data' | 'prototype' | 'testing';
@@ -511,9 +526,21 @@ export interface SkillsSelect<T extends boolean = true> {
  */
 export interface ProjectsSelect<T extends boolean = true> {
   title?: T;
+  generateSlug?: T;
   slug?: T;
   eyebrow?: T;
   excerpt?: T;
+  description?: T;
+  collapseDescription?: T;
+  screens?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        description?: T;
+        size?: T;
+        id?: T;
+      };
   caseStudy?:
     | T
     | {

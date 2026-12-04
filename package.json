@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "generate:types": "payload generate:types",
+    "import:projects": "payload run scripts/import-project-preview.ts",
     "payload": "payload"
   },
   "dependencies": {

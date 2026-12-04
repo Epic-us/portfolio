@@ -3,16 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Code2, ExternalLink } from "lucide-react";
 import { ArtifactBlock } from "@/components/artifact-block";
-import { getProject, getProjects } from "@/lib/content";
+import { ProjectShowcase } from "@/components/project-showcase";
+import { getProject } from "@/lib/content";
 
-export const revalidate = 60;
+export const revalidate = 0;
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
-}
-
-export async function generateStaticParams() {
-  return (await getProjects()).map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
@@ -31,6 +28,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = await getProject(slug);
   if (!project) notFound();
+  const hasMetadata = project.role || project.skills.length > 0 || project.repoUrl || project.demoUrl;
 
   return (
     <article className="case-page" style={{ "--project-accent": project.accent } as React.CSSProperties}>
@@ -46,18 +44,22 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <span className="case-year">{project.year}</span>
         </div>
         <p className="case-lead">{project.excerpt}</p>
-        <div className="case-meta">
-          <div>
-            <span>Роль</span>
-            <p>{project.role}</p>
-          </div>
-          <div>
-            <span>Инструменты</span>
-            <div className="tag-list">
-              {project.skills.map((skill) => <span key={skill}>{skill}</span>)}
+        {hasMetadata && <div className="case-meta">
+          {project.role && (
+            <div>
+              <span>Роль</span>
+              <p>{project.role}</p>
             </div>
-          </div>
-          <div className="case-links">
+          )}
+          {project.skills.length > 0 && (
+            <div>
+              <span>Инструменты</span>
+              <div className="tag-list">
+                {project.skills.map((skill) => <span key={skill}>{skill}</span>)}
+              </div>
+            </div>
+          )}
+          {(project.repoUrl || project.demoUrl) && <div className="case-links">
             {project.repoUrl && (
               <a href={project.repoUrl} rel="noreferrer" target="_blank">
                 <Code2 size={17} /> GitHub
@@ -68,28 +70,39 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <ExternalLink size={17} /> Демо
               </a>
             )}
-          </div>
-        </div>
+          </div>}
+        </div>}
         {project.isDemo && (
           <div className="demo-notice">
             <strong>Демонстрационный кейс.</strong> Создан для портфолио и показывает подход к
             проектированию, а не коммерческий опыт.
           </div>
         )}
+        <ProjectShowcase
+          description={project.description}
+          collapseDescription={project.collapseDescription}
+          screens={project.screens}
+        />
       </header>
 
-      <section className="case-summary section-shell">
-        <article>
-          <span>01 / Проблема</span>
-          <h2>Исходная ситуация</h2>
-          <p>{project.problem}</p>
-        </article>
-        <article>
-          <span>02 / Решение</span>
-          <h2>Что спроектировано</h2>
-          <p>{project.solution}</p>
-        </article>
-      </section>
+      {(project.problem || project.solution) && (
+        <section className="case-summary section-shell">
+          {project.problem && (
+            <article>
+              <span>01 / Проблема</span>
+              <h2>Исходная ситуация</h2>
+              <p>{project.problem}</p>
+            </article>
+          )}
+          {project.solution && (
+            <article>
+              <span>02 / Решение</span>
+              <h2>Что спроектировано</h2>
+              <p>{project.solution}</p>
+            </article>
+          )}
+        </section>
+      )}
 
       {project.artifacts.length > 0 && (
         <nav className="case-contents section-shell" aria-label="Материалы кейса">
@@ -106,17 +119,19 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </nav>
       )}
 
-      <section className="artifacts-list section-shell">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">Артефакты</p>
-            <h2>Решение изнутри</h2>
+      {project.artifacts.length > 0 && (
+        <section className="artifacts-list section-shell">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">Артефакты</p>
+              <h2>Решение изнутри</h2>
+            </div>
           </div>
-        </div>
-        {project.artifacts.map((artifact, index) => (
-          <ArtifactBlock key={artifact._key} artifact={artifact} index={index} />
-        ))}
-      </section>
+          {project.artifacts.map((artifact, index) => (
+            <ArtifactBlock key={artifact._key} artifact={artifact} index={index} />
+          ))}
+        </section>
+      )}
     </article>
   );
 }

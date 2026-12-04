@@ -11,7 +11,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
   return (
     <Link
       className="project-card"
-      href={`/projects/${project.slug}`}
+      href={`/projects/${encodeURIComponent(project.slug)}`}
       style={{ "--project-accent": project.accent } as React.CSSProperties}
     >
       <div className="project-card-topline">

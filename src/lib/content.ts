@@ -1,7 +1,8 @@
 import config from "@payload-config";
 import { getPayload } from "payload";
 import { fallbackProjects } from "@/lib/fallback-data";
-import type { ArtifactType, PortfolioProject, SiteProfile } from "@/lib/types";
+import type { ArtifactType, PortfolioProject, ProjectScreen, SiteProfile } from "@/lib/types";
+import type { Project } from "@/payload-types";
 
 const fallbackProfile: SiteProfile = {
   name: "System Analyst",
@@ -15,41 +16,25 @@ const fallbackProfile: SiteProfile = {
     "Проекты по системному анализу: требования, REST API, модели данных, бизнес-процессы и тестирование.",
 };
 
-type RelatedSkill = number | string | { title?: string | null };
+function mapScreen(screen: NonNullable<Project["screens"]>[number], index: number): ProjectScreen | null {
+  const { image } = screen;
+  if (typeof image !== "object" || !image?.filename || !image.width || !image.height) return null;
 
-interface PayloadArtifact {
-  id?: string | null;
-  artifactType?: ArtifactType | null;
-  title?: string | null;
-  description?: string | null;
-  code?: string | null;
-  externalUrl?: string | null;
-  file?: number | string | { url?: string | null } | null;
+  return {
+    id: screen.id ?? `${image.id}-${index}`,
+    url: `/api/media/file/${encodeURIComponent(image.filename)}`,
+    alt: image.alt,
+    width: image.width,
+    height: image.height,
+    size: screen.size ?? "medium",
+    caption: screen.caption,
+    description: screen.description,
+  };
 }
 
-interface PayloadProject {
-  id: number | string;
-  title?: string | null;
-  slug?: string | null;
-  eyebrow?: string | null;
-  excerpt?: string | null;
-  caseStudy?: {
-    problem?: string | null;
-    solution?: string | null;
-    role?: string | null;
-  } | null;
-  skills?: RelatedSkill[] | null;
-  artifacts?: PayloadArtifact[] | null;
-  repoUrl?: string | null;
-  demoUrl?: string | null;
-  year?: number | null;
-  accent?: string | null;
-  featured?: boolean | null;
-  isDemo?: boolean | null;
-  _status?: "draft" | "published" | null;
-}
+type PayloadArtifact = NonNullable<Project["artifacts"]>[number];
 
-function mapProject(document: PayloadProject): PortfolioProject | null {
+function mapProject(document: Project): PortfolioProject | null {
   if (!document.title || !document.slug || !document.eyebrow || !document.excerpt) return null;
 
   const caseStudy = document.caseStudy;
@@ -59,6 +44,9 @@ function mapProject(document: PayloadProject): PortfolioProject | null {
     slug: document.slug,
     eyebrow: document.eyebrow,
     excerpt: document.excerpt,
+    description: document.description?.trim() || undefined,
+    collapseDescription: document.collapseDescription ?? true,
+    screens: document.screens?.map(mapScreen).filter((screen) => screen !== null),
     problem: caseStudy?.problem ?? "",
     solution: caseStudy?.solution ?? "",
     role: caseStudy?.role ?? "",
@@ -131,53 +119,36 @@ export async function getSiteProfile(): Promise<SiteProfile> {
 }
 
 export async function getProjects(): Promise<PortfolioProject[]> {
-  try {
-    const payload = await loadPayload();
-    if (!payload) return fallbackProjects;
+  const payload = await loadPayload();
+  if (!payload) return fallbackProjects;
 
-    const result = await payload.find({
-      collection: "projects",
-      depth: 2,
-      fallbackLocale: "en",
-      limit: 100,
-      locale: "ru",
-      overrideAccess: false,
-      sort: "-year",
-      where: { _status: { equals: "published" } },
-    });
-    const projects = result.docs
-      .map((document) => mapProject(document as unknown as PayloadProject))
-      .filter((project): project is PortfolioProject => Boolean(project));
-    return projects.length > 0 ? projects : fallbackProjects;
-  } catch (error) {
-    console.error("Failed to load projects from Payload", error);
-    return fallbackProjects;
-  }
+  const { docs } = await payload.find({
+    collection: "projects",
+    depth: 1,
+    fallbackLocale: "en",
+    pagination: false,
+    locale: "ru",
+    overrideAccess: false,
+    sort: ["-year", "id"],
+    where: { _status: { equals: "published" } },
+  });
+  return docs.map(mapProject).filter((project) => project !== null);
 }
 
 export async function getProject(slug: string): Promise<PortfolioProject | null> {
-  try {
-    const payload = await loadPayload();
-    if (!payload) return fallbackProjects.find((project) => project.slug === slug) ?? null;
+  const payload = await loadPayload();
+  if (!payload) return fallbackProjects.find((project) => project.slug === slug) ?? null;
 
-    const result = await payload.find({
-      collection: "projects",
-      depth: 2,
-      fallbackLocale: "en",
-      limit: 1,
-      locale: "ru",
-      overrideAccess: false,
-      where: {
-        and: [{ slug: { equals: slug } }, { _status: { equals: "published" } }],
-      },
-    });
-    return (
-      (result.docs[0] && mapProject(result.docs[0] as unknown as PayloadProject)) ??
-      fallbackProjects.find((project) => project.slug === slug) ??
-      null
-    );
-  } catch (error) {
-    console.error(`Failed to load project ${slug} from Payload`, error);
-    return fallbackProjects.find((project) => project.slug === slug) ?? null;
-  }
+  const { docs: [document] } = await payload.find({
+    collection: "projects",
+    depth: 1,
+    fallbackLocale: "en",
+    limit: 1,
+    locale: "ru",
+    overrideAccess: false,
+    where: {
+      and: [{ slug: { equals: slug } }, { _status: { equals: "published" } }],
+    },
+  });
+  return document ? mapProject(document) : null;
 }

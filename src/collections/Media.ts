@@ -1,10 +1,6 @@
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import type { CollectionConfig } from "payload";
 import { authenticated } from "@/access/authenticated";
-
-const filename = fileURLToPath(import.meta.url);
-const dirname = path.dirname(filename);
 
 export const Media: CollectionConfig = {
   slug: "media",
@@ -23,7 +19,7 @@ export const Media: CollectionConfig = {
     delete: authenticated,
   },
   upload: {
-    staticDir: path.resolve(dirname, "../../media"),
+    staticDir: path.resolve("media"),
     mimeTypes: [
       "image/*",
       "application/pdf",

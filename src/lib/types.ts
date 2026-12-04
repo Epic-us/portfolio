@@ -15,12 +15,26 @@ export interface ProjectArtifact {
   url?: string;
 }
 
+export interface ProjectScreen {
+  id: string;
+  url: string;
+  alt: string;
+  width: number;
+  height: number;
+  size: "small" | "medium" | "wide";
+  caption?: string | null;
+  description?: string | null;
+}
+
 export interface PortfolioProject {
   _id: string;
   title: string;
   slug: string;
   eyebrow: string;
   excerpt: string;
+  description?: string;
+  collapseDescription?: boolean;
+  screens?: ProjectScreen[];
   problem: string;
   solution: string;
   role: string;

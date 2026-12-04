@@ -3,7 +3,7 @@ import { ArrowDown, ArrowRight, Braces, Database, GitBranch, Workflow } from "lu
 import { ProjectCard } from "@/components/project-card";
 import { getProjects, getSiteProfile } from "@/lib/content";
 
-export const revalidate = 60;
+export const revalidate = 0;
 export const metadata = { alternates: { canonical: "/" } };
 
 const competencies = [
@@ -81,6 +81,7 @@ export default async function HomePage() {
           </Link>
         </div>
         <div className="projects-grid">
+          {projects.length === 0 && <p>Пока нет опубликованных проектов.</p>}
           {projects.map((project, index) => (
             <ProjectCard key={project._id} project={project} index={index} />
           ))}
