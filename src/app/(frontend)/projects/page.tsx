@@ -10,7 +10,7 @@ export const revalidate = 0;
 export const metadata: Metadata = {
   title: "Проекты",
   alternates: { canonical: "/projects" },
-  description: "Кейсы по системному анализу, API, данным и тестированию.",
+  description: "Веб-сервисы, мобильные приложения и инфраструктура для их работы",
 };
 
 export default async function ProjectsPage() {
@@ -30,7 +30,7 @@ export default async function ProjectsPage() {
           </ul>
         </nav>
       )}
-      {projects.length === 0 && <p>Пока нет опубликованных проектов.</p>}
+      {projects.length === 0 && <p>Пока нет опубликованных проектов</p>}
       <div className={styles.projects}>
         {projects.map((project) => (
           <article className={styles.project} key={project._id} id={project.slug}>

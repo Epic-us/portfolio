@@ -103,9 +103,12 @@ a {
   width: 36px;
   height: 36px;
   background: var(--accent);
-  color: var(--accent-dark);
-  font-size: 13px;
-  font-weight: 900;
+}
+
+.brand-mark img {
+  display: block;
+  max-width: none;
+  transform: translate(0.35px, 2.2px);
 }
 
 .site-nav {
@@ -184,11 +187,6 @@ a {
 }
 
 .hero h1 { font-size: clamp(46px, 5.5vw, 80px); line-height: 1.05; letter-spacing: -0.05em; }
-.analysis-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; list-style: none; padding: 28px 0 0; margin: 48px 0 0; border-top: 1px solid var(--line); }
-.analysis-flow li { min-width: 0; }
-.analysis-flow span { display: block; margin-bottom: 12px; color: var(--accent); font: 12px Consolas, monospace; }
-.analysis-flow strong { display: block; font-size: 16px; }
-.analysis-flow p { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
 
 .hero-aside > p {
   margin: 0 0 28px;
@@ -409,6 +407,14 @@ a {
   font-size: 13px;
 }
 
+.about-heading h2 {
+  overflow-wrap: anywhere;
+}
+
+.about-heading h2 span {
+  display: block;
+}
+
 .about-heading > p {
   max-width: 440px;
   margin: 0;
@@ -434,7 +440,7 @@ a {
 
 .competency-number {
   margin-bottom: 64px;
-  color: #647169;
+  color: var(--muted);
   font: 11px Consolas, monospace;
 }
 
@@ -839,8 +845,22 @@ a {
     max-width: 620px;
   }
 
+  .about-heading {
+    flex-direction: column;
+    align-items: start;
+    gap: 20px;
+  }
+
   .competency-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .competency-card {
+    min-height: 0;
+  }
+
+  .competency-number {
+    margin-bottom: 28px;
   }
 
   .competency-card:nth-child(2) {
@@ -892,7 +912,6 @@ a {
     overflow-wrap: anywhere;
   }
   .hero h1 { font-size: clamp(38px, 10vw, 60px); line-height: 1.08; }
-  .analysis-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; margin-top: 36px; }
 
   .hero-terminal {
     margin-top: 55px;
@@ -932,8 +951,16 @@ a {
     min-height: 410px;
   }
 
+  .about-heading h2 {
+    font-size: clamp(32px, 8.5vw, 39px);
+  }
+
   .competency-grid {
     grid-template-columns: 1fr;
+  }
+
+  .competency-number {
+    margin-bottom: 20px;
   }
 
   .competency-card,

@@ -75,7 +75,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         {project.isDemo && (
           <div className="demo-notice">
             <strong>Демонстрационный кейс.</strong> Создан для портфолио и показывает подход к
-            проектированию, а не коммерческий опыт.
+            проектированию, а не коммерческий опыт
           </div>
         )}
         <ProjectShowcase

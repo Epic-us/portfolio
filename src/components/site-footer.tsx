@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandMark } from "@/components/brand-mark";
 import { getSiteProfile } from "@/lib/content";
 
 export async function SiteFooter() {
@@ -7,7 +8,7 @@ export async function SiteFooter() {
   return (
     <footer className="site-footer">
       <div>
-        <span className="brand-mark">SA</span>
+        <BrandMark />
         <p>{profile.professionalTitle}</p>
       </div>
       <div className="footer-links">

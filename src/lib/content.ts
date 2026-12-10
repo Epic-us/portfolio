@@ -5,16 +5,42 @@ import type { ArtifactType, PortfolioProject, ProjectScreen, SiteProfile } from 
 import type { Project } from "@/payload-types";
 
 const fallbackProfile: SiteProfile = {
-  name: "System Analyst",
-  professionalTitle: "Портфолио системного аналитика",
+  name: "IT Portfolio",
+  professionalTitle: "AI-native Product Builder",
   availability: "Открыт к проектам и предложениям",
   about:
-    "Проектирую API, структуры данных и пользовательские сценарии. Документирую решения так, чтобы их одинаково понимали бизнес, разработка и тестирование.",
+    "Полный цикл разработки и поддержки продукта. Автоматизация развёртывания, мониторинга и резервного копирования",
   githubUrl: "https://github.com/Epic-us/portfolio",
-  seoTitle: "Портфолио системного аналитика",
+  seoTitle: "AI-native Product Builder · IT Portfolio",
   seoDescription:
-    "Проекты по системному анализу: требования, REST API, модели данных, бизнес-процессы и тестирование.",
+    "Веб-сервисы, мобильные приложения и инфраструктура. От идеи до запуска и поддержки",
 };
+
+function displayCopy(text: string): string {
+  return text.trimEnd().replace(/(?<!\.)\.(?=[ \t]*(?:\r?\n(?:[ \t]*\r?\n|[ \t]*[-*][ \t]+)|$))/g, "");
+}
+
+function formatProjectCopy(project: PortfolioProject): PortfolioProject {
+  return {
+    ...project,
+    excerpt: displayCopy(project.excerpt),
+    description: project.description && displayCopy(project.description),
+    problem: displayCopy(project.problem),
+    solution: displayCopy(project.solution),
+    role: displayCopy(project.role),
+    screens: project.screens?.map((screen) => ({
+      ...screen,
+      caption: screen.caption && displayCopy(screen.caption),
+      description: screen.description && displayCopy(screen.description),
+    })),
+    artifacts: project.artifacts.map((artifact) => ({
+      ...artifact,
+      description: displayCopy(artifact.description),
+    })),
+  };
+}
+
+const demoProjects = fallbackProjects.map(formatProjectCopy);
 
 function mapScreen(screen: NonNullable<Project["screens"]>[number], index: number): ProjectScreen | null {
   const { image } = screen;
@@ -102,7 +128,7 @@ export async function getSiteProfile(): Promise<SiteProfile> {
       name: settings.name || fallbackProfile.name,
       professionalTitle: settings.professionalTitle || fallbackProfile.professionalTitle,
       availability: settings.availability || fallbackProfile.availability,
-      about: settings.about || fallbackProfile.about,
+      about: settings.about ? displayCopy(settings.about) : fallbackProfile.about,
       email: settings.email || fallbackProfile.email,
       telegramUrl: settings.telegramUrl || undefined,
       githubUrl: settings.githubUrl || fallbackProfile.githubUrl,
@@ -120,7 +146,7 @@ export async function getSiteProfile(): Promise<SiteProfile> {
 
 export async function getProjects(): Promise<PortfolioProject[]> {
   const payload = await loadPayload();
-  if (!payload) return fallbackProjects;
+  if (!payload) return demoProjects;
 
   const { docs } = await payload.find({
     collection: "projects",
@@ -132,7 +158,7 @@ export async function getProjects(): Promise<PortfolioProject[]> {
     sort: ["-year", "id"],
     where: { _status: { equals: "published" } },
   });
-  return docs.map(mapProject).filter((project) => project !== null);
+  return docs.map(mapProject).filter((project) => project !== null).map(formatProjectCopy);
 }
 
 export async function getProject(slug: string): Promise<PortfolioProject | null> {
@@ -146,7 +172,7 @@ export async function getProject(slug: string): Promise<PortfolioProject | null>
     }
   }
   const payload = await loadPayload();
-  if (!payload) return fallbackProjects.find((project) => slugs.includes(project.slug)) ?? null;
+  if (!payload) return demoProjects.find((project) => slugs.includes(project.slug)) ?? null;
 
   const { docs } = await payload.find({
     collection: "projects",
@@ -160,5 +186,6 @@ export async function getProject(slug: string): Promise<PortfolioProject | null>
     },
   });
   const document = docs.find((project) => project.slug === slug) ?? docs[0];
-  return document ? mapProject(document) : null;
+  const project = document ? mapProject(document) : null;
+  return project && formatProjectCopy(project);
 }

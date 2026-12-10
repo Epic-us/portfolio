@@ -32,7 +32,7 @@ export function ArtifactBlock({ artifact, index }: { artifact: ProjectArtifact; 
         {!artifact.code && !artifact.url && (
           <div className="artifact-placeholder">
             <span>Материал готовится</span>
-            <p>Подробные материалы будут опубликованы здесь.</p>
+            <p>Подробные материалы будут опубликованы здесь</p>
           </div>
         )}
       </div>
