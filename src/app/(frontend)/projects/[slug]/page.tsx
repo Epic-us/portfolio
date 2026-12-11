@@ -81,6 +81,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <ProjectShowcase
           description={project.description}
           collapseDescription={project.collapseDescription}
+          previewScreens={project.previewScreens}
           screens={project.screens}
         />
       </header>

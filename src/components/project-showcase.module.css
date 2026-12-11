@@ -59,7 +59,8 @@
   transform: rotate(180deg);
 }
 
-.disclosure .description {
+.disclosure > .description,
+.disclosure > .gallery {
   margin-top: .9rem;
 }
 

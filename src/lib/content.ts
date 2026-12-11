@@ -1,8 +1,32 @@
 import config from "@payload-config";
 import { getPayload } from "payload";
+import { getClockScreens } from "@/lib/clock-screens";
 import { fallbackProjects } from "@/lib/fallback-data";
 import type { ArtifactType, PortfolioProject, ProjectScreen, SiteProfile } from "@/lib/types";
 import type { Project } from "@/payload-types";
+import chillOutStorefront from "../../.design/projects-2026-preview/assets/tgshop-chilliot-storefront.webp";
+import chillOutCart from "../../.design/projects-2026-preview/assets/tgshop-chilliot-cart.webp";
+
+const tgshopPreviewScreens: readonly ProjectScreen[] = [
+  {
+    id: "chill-out-storefront",
+    url: chillOutStorefront.src,
+    width: chillOutStorefront.width,
+    height: chillOutStorefront.height,
+    alt: "Главная страница Chill Out Zone с каталогом и входом через Telegram",
+    caption: "Витрина Chill Out Zone · демо",
+    size: "medium",
+  },
+  {
+    id: "chill-out-cart",
+    url: chillOutCart.src,
+    width: chillOutCart.width,
+    height: chillOutCart.height,
+    alt: "Корзина с кружкой, подарочным набором и чайным набором",
+    caption: "Корзина с тремя товарами",
+    size: "medium",
+  },
+];
 
 const fallbackProfile: SiteProfile = {
   name: "IT Portfolio",
@@ -21,6 +45,7 @@ function displayCopy(text: string): string {
 }
 
 function formatProjectCopy(project: PortfolioProject): PortfolioProject {
+  const gallery = project.slug === "clock" ? getClockScreens(project.screens) : project;
   return {
     ...project,
     excerpt: displayCopy(project.excerpt),
@@ -28,7 +53,8 @@ function formatProjectCopy(project: PortfolioProject): PortfolioProject {
     problem: displayCopy(project.problem),
     solution: displayCopy(project.solution),
     role: displayCopy(project.role),
-    screens: project.screens?.map((screen) => ({
+    previewScreens: project.slug === "tgshop" ? tgshopPreviewScreens : gallery.previewScreens,
+    screens: gallery.screens?.map((screen) => ({
       ...screen,
       caption: screen.caption && displayCopy(screen.caption),
       description: screen.description && displayCopy(screen.description),

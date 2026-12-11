@@ -48,6 +48,7 @@ export default async function ProjectsPage() {
             <ProjectShowcase
               description={project.description}
               collapseDescription={project.collapseDescription}
+              previewScreens={project.previewScreens}
               screens={project.screens}
             />
           </article>

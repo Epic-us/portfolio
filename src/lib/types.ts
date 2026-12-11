@@ -34,6 +34,7 @@ export interface PortfolioProject {
   excerpt: string;
   description?: string;
   collapseDescription?: boolean;
+  previewScreens?: readonly ProjectScreen[];
   screens?: ProjectScreen[];
   problem: string;
   solution: string;
