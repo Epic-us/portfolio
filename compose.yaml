@@ -36,6 +36,8 @@ services:
       PAYLOAD_SECRET: ${PAYLOAD_SECRET:?PAYLOAD_SECRET is required}
       NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
       GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      # Set to true only while creating the first admin in /admin, then remove.
+      ALLOW_FIRST_USER_SIGNUP: ${ALLOW_FIRST_USER_SIGNUP:-false}
     volumes:
       - media_data:/app/media
     security_opt:
