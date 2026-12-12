@@ -2,6 +2,7 @@ import config from "@payload-config";
 import { getPayload } from "payload";
 import { getClockScreens } from "@/lib/clock-screens";
 import { fallbackProjects } from "@/lib/fallback-data";
+import { defaultProjectStage, isProjectPlatform, isProjectStage, stageInfo } from "@/lib/project-taxonomy";
 import type { ArtifactType, PortfolioProject, ProjectScreen, SiteProfile } from "@/lib/types";
 import type { Project } from "@/payload-types";
 import chillOutStorefront from "../../.design/projects-2026-preview/assets/tgshop-chilliot-storefront.webp";
@@ -66,7 +67,18 @@ function formatProjectCopy(project: PortfolioProject): PortfolioProject {
   };
 }
 
-const demoProjects = fallbackProjects.map(formatProjectCopy);
+/** Порядок сетки: место из админки, затем статус, затем свежесть. */
+export function compareProjects(a: PortfolioProject, b: PortfolioProject): number {
+  const position = (project: PortfolioProject) => project.gridPosition ?? Number.POSITIVE_INFINITY;
+  return (
+    position(a) - position(b) ||
+    stageInfo(a.stage).rank - stageInfo(b.stage).rank ||
+    Number(b.year) - Number(a.year) ||
+    a.title.localeCompare(b.title, "ru")
+  );
+}
+
+const demoProjects = fallbackProjects.map(formatProjectCopy).sort(compareProjects);
 
 function mapScreen(screen: NonNullable<Project["screens"]>[number], index: number): ProjectScreen | null {
   const { image } = screen;
@@ -103,6 +115,9 @@ function mapProject(document: Project): PortfolioProject | null {
     solution: caseStudy?.solution ?? "",
     role: caseStudy?.role ?? "",
     status: document._status === "draft" ? "draft" : "published",
+    stage: isProjectStage(document.stage) ? document.stage : defaultProjectStage,
+    platforms: (document.platforms ?? []).filter(isProjectPlatform),
+    gridPosition: typeof document.gridPosition === "number" ? document.gridPosition : undefined,
     featured: Boolean(document.featured),
     isDemo: document.isDemo ?? true,
     skills: (document.skills ?? [])
@@ -184,7 +199,11 @@ export async function getProjects(): Promise<PortfolioProject[]> {
     sort: ["-year", "id"],
     where: { _status: { equals: "published" } },
   });
-  return docs.map(mapProject).filter((project) => project !== null).map(formatProjectCopy);
+  return docs
+    .map(mapProject)
+    .filter((project) => project !== null)
+    .map(formatProjectCopy)
+    .sort(compareProjects);
 }
 
 export async function getProject(slug: string): Promise<PortfolioProject | null> {

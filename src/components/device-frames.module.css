@@ -1,0 +1,120 @@
+.browser {
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: #1c2520;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 20px;
+  padding: 0 9px;
+  border-bottom: 1px solid var(--line);
+}
+
+.bar i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.bar span {
+  width: 38%;
+  height: 9px;
+  margin-left: 10px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.browser img,
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.phone {
+  padding: 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  background: #1c2520;
+}
+
+.phone img {
+  border-radius: 15px;
+}
+
+/* ---------- Обложка ---------- */
+.cover {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background:
+    radial-gradient(90% 80% at 50% 0%, color-mix(in srgb, var(--project-accent, var(--accent)) 20%, transparent), transparent 72%),
+    linear-gradient(var(--surface-raised), var(--surface));
+}
+
+.lift {
+  transition: transform 0.35s ease;
+}
+
+a:hover .lift {
+  transform: translateY(-6px);
+}
+
+.cover .browser {
+  position: absolute;
+  top: 10%;
+  right: 7%;
+  left: 7%;
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+}
+
+.phones {
+  position: absolute;
+  inset: 9% 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3.5%;
+}
+
+.phones .phone {
+  width: 21%;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+}
+
+.phones .phone:nth-child(2) {
+  margin-top: -4%;
+}
+
+.phones .phone:only-child {
+  width: 26%;
+}
+
+.mixed .browser {
+  right: 22%;
+}
+
+.sidePhone {
+  position: absolute;
+  top: 22%;
+  right: 6%;
+  width: 21%;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lift {
+    transition: none;
+  }
+
+  a:hover .lift {
+    transform: none;
+  }
+}

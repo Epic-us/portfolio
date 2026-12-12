@@ -2,6 +2,7 @@ import { slugField, type CollectionConfig } from "payload";
 import { authenticated } from "@/access/authenticated";
 import { publishedOrAuthenticated } from "@/access/published-or-authenticated";
 import { Artifact } from "@/blocks/Artifact";
+import { defaultProjectStage, projectPlatforms, projectStages } from "@/lib/project-taxonomy";
 
 export const Projects: CollectionConfig = {
   slug: "projects",
@@ -12,8 +13,9 @@ export const Projects: CollectionConfig = {
   admin: {
     useAsTitle: "title",
     group: "Портфолио",
-    defaultColumns: ["title", "year", "featured", "updatedAt"],
+    defaultColumns: ["gridPosition", "title", "stage", "platforms", "updatedAt"],
   },
+  defaultSort: "gridPosition",
   access: {
     read: publishedOrAuthenticated,
     create: authenticated,
@@ -47,11 +49,44 @@ export const Projects: CollectionConfig = {
     }),
     {
       name: "eyebrow",
-      label: "Категория",
+      label: "Подпись на главной",
       type: "text",
       required: true,
       localized: true,
       defaultValue: "Проект",
+      admin: { description: "Короткая строка над названием в карточке на главной. На странице проектов вместо неё показываются платформы и статус." },
+    },
+    {
+      name: "gridPosition",
+      label: "Место в сетке",
+      type: "number",
+      min: 1,
+      index: true,
+      admin: {
+        position: "sidebar",
+        step: 1,
+        description: "1 — первый проект на странице. Чем больше число, тем ниже. Без номера проект встаёт в конец, после пронумерованных.",
+      },
+    },
+    {
+      name: "stage",
+      label: "Статус проекта",
+      type: "select",
+      required: true,
+      defaultValue: defaultProjectStage,
+      options: projectStages.map(({ value, label }) => ({ value, label })),
+      admin: { position: "sidebar" },
+    },
+    {
+      name: "platforms",
+      label: "Платформы",
+      type: "select",
+      hasMany: true,
+      options: projectPlatforms.map(({ value, label }) => ({ value, label })),
+      admin: {
+        position: "sidebar",
+        description: "Определяют вкладку на странице проектов: веб и десктоп, мобильные или инфраструктура. Можно выбрать несколько.",
+      },
     },
     {
       name: "excerpt",
@@ -60,6 +95,7 @@ export const Projects: CollectionConfig = {
       required: true,
       localized: true,
       maxLength: 260,
+      admin: { description: "В карточке видны первые две строки — около 140 символов." },
     },
     {
       type: "tabs",

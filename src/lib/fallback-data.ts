@@ -15,6 +15,8 @@ export const fallbackProjects: PortfolioProject[] = [
     role:
       "Сбор и декомпозиция требований, моделирование процессов, проектирование данных и REST API, подготовка тестовых сценариев.",
     status: "published",
+    stage: "prototype",
+    platforms: ["web"],
     featured: true,
     isDemo: true,
     skills: ["REST API", "OpenAPI", "BPMN", "SQL", "PostgreSQL", "Postman"],
@@ -120,6 +122,8 @@ Content-Type: application/json
       "Описаны основной и альтернативные потоки, границы транзакций, идемпотентность и обработка событий платёжного провайдера.",
     role: "Моделирование процесса, описание интеграций и нефункциональных требований.",
     status: "published",
+    stage: "prototype",
+    platforms: ["web"],
     featured: true,
     isDemo: true,
     skills: ["BPMN", "Integration", "Webhooks", "Sequence Diagram"],

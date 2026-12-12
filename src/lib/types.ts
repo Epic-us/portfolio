@@ -1,3 +1,5 @@
+import type { ProjectPlatform, ProjectStage } from "@/lib/project-taxonomy";
+
 export type ArtifactType =
   | "architecture"
   | "api"
@@ -40,6 +42,9 @@ export interface PortfolioProject {
   solution: string;
   role: string;
   status: "draft" | "published";
+  stage: ProjectStage;
+  platforms: ProjectPlatform[];
+  gridPosition?: number;
   featured: boolean;
   isDemo: boolean;
   skills: string[];

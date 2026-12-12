@@ -3,6 +3,7 @@ import path from "node:path";
 import { getPayload, type Payload } from "payload";
 import { z } from "zod";
 import config from "../payload.config";
+import { defaultProjectStage, projectPlatforms, projectStages } from "../src/lib/project-taxonomy";
 
 const previewScreen = z.object({
   filename: z.string().regex(/^[a-z0-9-]+\.webp$/),
@@ -17,6 +18,9 @@ const previewProject = z.object({
   title: z.string().min(1),
   eyebrow: z.string().min(1),
   excerpt: z.string().min(1).max(260),
+  stage: z.enum(projectStages.map(({ value }) => value)).default(defaultProjectStage),
+  platforms: z.array(z.enum(projectPlatforms.map(({ value }) => value))).default([]),
+  gridPosition: z.number().int().positive().optional(),
   description: z.string(),
   featured: z.boolean(),
   isDemo: z.boolean(),

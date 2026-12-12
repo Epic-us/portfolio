@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Code2, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown, Code2, ExternalLink } from "lucide-react";
 import { ArtifactBlock } from "@/components/artifact-block";
-import { ProjectShowcase } from "@/components/project-showcase";
-import { getProject } from "@/lib/content";
+import { BrowserFrame, CoverArt, PhoneFrame } from "@/components/device-frames";
+import { getProject, getProjects } from "@/lib/content";
+import { isPortrait, projectCover, projectScreens } from "@/lib/project-cover";
+import { platformLabel, projectGroups, projectGroupsOf, stageInfo } from "@/lib/project-taxonomy";
+import type { ProjectScreen } from "@/lib/types";
+import styles from "./case.module.css";
 
 export const revalidate = 0;
 
@@ -24,115 +28,176 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   };
 }
 
+function projectHref(slug: string) {
+  return `/projects/${encodeURIComponent(slug)}`;
+}
+
+function ScreenFigure({ screen, phone }: { screen: ProjectScreen; phone: boolean }) {
+  const Frame = phone ? PhoneFrame : BrowserFrame;
+  return (
+    <figure className={styles.figure}>
+      <a href={screen.url} aria-label={`Открыть изображение: ${screen.alt}`}>
+        <Frame screen={screen} />
+      </a>
+      {(screen.caption || screen.description) && (
+        <figcaption>
+          {screen.caption && <strong>{screen.caption}</strong>}
+          {screen.description && <span>{screen.description}</span>}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = await getProject(slug);
+  const [project, projects] = await Promise.all([getProject(slug), getProjects()]);
   if (!project) notFound();
-  const hasMetadata = project.role || project.skills.length > 0 || project.repoUrl || project.demoUrl;
+
+  const stage = stageInfo(project.stage);
+  const cover = projectCover(project);
+  const group = projectGroups.find((item) => item.value === projectGroupsOf(project.platforms)[0]);
+  const screens = projectScreens(project);
+  const phoneScreens = screens.filter(isPortrait);
+  const desktopScreens = screens.filter((screen) => !isPortrait(screen));
+  const screenGroups = [
+    { key: "phones", phone: true, items: phoneScreens },
+    { key: "desktop", phone: false, items: desktopScreens },
+  ]
+    .filter((item) => item.items.length)
+    .sort((a, b) => screens.indexOf(a.items[0]) - screens.indexOf(b.items[0]));
+
+  const story = [
+    { key: "problem", title: "Задача", text: project.problem },
+    { key: "solution", title: "Решение", text: project.solution },
+    { key: "role", title: "Моя роль", text: project.role },
+  ].filter((item) => item.text);
+
+  const sections = [
+    { id: "story", label: "Задача и решение", show: story.length > 0 },
+    { id: "screens", label: "Экраны", show: screens.length > 0 },
+    { id: "artifacts", label: "Артефакты", show: project.artifacts.length > 0 },
+    { id: "details", label: "Подробнее", show: Boolean(project.description) },
+  ].filter((item) => item.show);
+
+  const index = projects.findIndex((item) => item.slug === project.slug);
+  const previous = index > 0 ? projects[index - 1] : undefined;
+  const next = index >= 0 ? projects[index + 1] : undefined;
 
   return (
-    <article className="case-page" style={{ "--project-accent": project.accent } as React.CSSProperties}>
-      <header className="case-hero section-shell">
-        <Link className="back-link" href="/projects">
-          <ArrowLeft size={16} /> Все проекты
-        </Link>
-        <div className="case-title-row">
+    <article className={`section-shell ${styles.page}`} style={{ "--project-accent": project.accent } as React.CSSProperties}>
+      <nav className={styles.crumbs} aria-label="Навигация">
+        <Link href="/projects"><ArrowLeft size={15} aria-hidden="true" /> Проекты</Link>
+        {group && <><span aria-hidden="true">/</span><Link href={`/projects#${group.value}`}>{group.label}</Link></>}
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{project.title}</span>
+      </nav>
+
+      <div className={styles.case}>
+        <header className={`${styles.hero} ${cover ? "" : styles.heroSolo}`}>
           <div>
-            <p className="eyebrow">{project.eyebrow}</p>
+            <div className={styles.meta}>
+              {project.platforms.map((platform) => <span className={styles.pill} key={platform}>{platformLabel(platform)}</span>)}
+              <span className={`${styles.status} ${styles[stage.tone]}`}>{stage.label} · {project.year}</span>
+            </div>
             <h1>{project.title}</h1>
-          </div>
-          <span className="case-year">{project.year}</span>
-        </div>
-        <p className="case-lead">{project.excerpt}</p>
-        {hasMetadata && <div className="case-meta">
-          {project.role && (
-            <div>
-              <span>Роль</span>
-              <p>{project.role}</p>
-            </div>
-          )}
-          {project.skills.length > 0 && (
-            <div>
-              <span>Инструменты</span>
-              <div className="tag-list">
-                {project.skills.map((skill) => <span key={skill}>{skill}</span>)}
+            <p className={styles.lead}>{project.excerpt}</p>
+            {(project.demoUrl || project.repoUrl) && (
+              <div className={styles.buttons}>
+                {project.demoUrl && (
+                  <a className={`${styles.button} ${styles.primary}`} href={project.demoUrl} rel="noreferrer" target="_blank">
+                    <ExternalLink size={16} aria-hidden="true" /> Открыть демо
+                  </a>
+                )}
+                {project.repoUrl && (
+                  <a className={styles.button} href={project.repoUrl} rel="noreferrer" target="_blank">
+                    <Code2 size={16} aria-hidden="true" /> GitHub
+                  </a>
+                )}
               </div>
-            </div>
-          )}
-          {(project.repoUrl || project.demoUrl) && <div className="case-links">
-            {project.repoUrl && (
-              <a href={project.repoUrl} rel="noreferrer" target="_blank">
-                <Code2 size={17} /> GitHub
-              </a>
             )}
-            {project.demoUrl && (
-              <a href={project.demoUrl} rel="noreferrer" target="_blank">
-                <ExternalLink size={17} /> Демо
-              </a>
+            {project.isDemo && (
+              <p className={styles.notice}>Пет-проект: создан для портфолио и показывает подход к работе, а не коммерческий опыт</p>
             )}
-          </div>}
-        </div>}
-        {project.isDemo && (
-          <div className="demo-notice">
-            <strong>Демонстрационный кейс.</strong> Создан для портфолио и показывает подход к
-            проектированию, а не коммерческий опыт
           </div>
+          {cover && <CoverArt cover={cover} className={styles.heroCover} />}
+        </header>
+
+        {sections.length > 1 && (
+          <nav className={styles.toc} aria-label="Разделы кейса">
+            {sections.map((section) => <a key={section.id} href={`#${section.id}`}>{section.label}</a>)}
+          </nav>
         )}
-        <ProjectShowcase
-          description={project.description}
-          collapseDescription={project.collapseDescription}
-          previewScreens={project.previewScreens}
-          screens={project.screens}
-        />
-      </header>
 
-      {(project.problem || project.solution) && (
-        <section className="case-summary section-shell">
-          {project.problem && (
-            <article>
-              <span>01 / Проблема</span>
-              <h2>Исходная ситуация</h2>
-              <p>{project.problem}</p>
-            </article>
-          )}
-          {project.solution && (
-            <article>
-              <span>02 / Решение</span>
-              <h2>Что спроектировано</h2>
-              <p>{project.solution}</p>
-            </article>
-          )}
-        </section>
-      )}
+        <dl className={styles.facts}>
+          <div><dt>Платформы</dt><dd>{project.platforms.map(platformLabel).join(", ") || "—"}</dd></div>
+          <div><dt>Статус</dt><dd>{stage.label}</dd></div>
+          <div><dt>Год</dt><dd>{project.year}</dd></div>
+          <div><dt>Стек</dt><dd>{project.skills.join(", ") || "—"}</dd></div>
+        </dl>
 
-      {project.artifacts.length > 0 && (
-        <nav className="case-contents section-shell" aria-label="Материалы кейса">
-          <p className="eyebrow">Перейти к материалу</p>
-          <ol>
-            {project.artifacts.map((artifact, index) => (
-              <li key={artifact._key}>
-                <a href={`#${encodeURIComponent(artifact._key)}`}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>{artifact.title}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-      )}
-
-      {project.artifacts.length > 0 && (
-        <section className="artifacts-list section-shell">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">Артефакты</p>
-              <h2>Решение изнутри</h2>
+        {story.length > 0 && (
+          <section className={styles.slot} id="story" aria-labelledby="story-title">
+            <h2 id="story-title">Задача и решение</h2>
+            <div className={styles.story}>
+              {story.map((item) => (
+                <div key={item.key}><h3>{item.title}</h3><p>{item.text}</p></div>
+              ))}
             </div>
-          </div>
-          {project.artifacts.map((artifact, index) => (
-            <ArtifactBlock key={artifact._key} artifact={artifact} index={index} />
-          ))}
-        </section>
-      )}
+          </section>
+        )}
+
+        {screens.length > 0 && (
+          <section className={styles.slot} id="screens" aria-labelledby="screens-title">
+            <h2 id="screens-title">Экраны</h2>
+            {screenGroups.map((item) => (
+              <div key={item.key} className={item.phone ? styles.phoneGrid : styles.desktopGrid}>
+                {item.items.map((screen) => <ScreenFigure key={screen.id} screen={screen} phone={item.phone} />)}
+              </div>
+            ))}
+          </section>
+        )}
+
+        {project.artifacts.length > 0 && (
+          <section className={`${styles.slot} ${styles.artifacts}`} id="artifacts" aria-labelledby="artifacts-title">
+            <h2 id="artifacts-title">Артефакты</h2>
+            {project.artifacts.map((artifact, artifactIndex) => (
+              <ArtifactBlock key={artifact._key} artifact={artifact} index={artifactIndex} />
+            ))}
+          </section>
+        )}
+
+        {project.description && (
+          <section className={styles.slot} id="details" aria-labelledby="details-title">
+            <h2 id="details-title">Подробнее</h2>
+            {project.collapseDescription ? (
+              <details className={styles.details}>
+                <summary>
+                  <span className={styles.closed}>Развернуть описание</span>
+                  <span className={styles.open}>Свернуть описание</span>
+                  <ChevronDown size={18} aria-hidden="true" />
+                </summary>
+                <p className={styles.description}>{project.description}</p>
+              </details>
+            ) : <p className={styles.description}>{project.description}</p>}
+          </section>
+        )}
+
+        {(previous || next) && (
+          <nav className={styles.pager} aria-label="Соседние проекты">
+            {previous ? (
+              <Link href={projectHref(previous.slug)}>
+                <small><ArrowLeft size={13} aria-hidden="true" /> Предыдущий</small><strong>{previous.title}</strong>
+              </Link>
+            ) : <span />}
+            {next ? (
+              <Link className={styles.nextLink} href={projectHref(next.slug)}>
+                <small>Следующий <ArrowRight size={13} aria-hidden="true" /></small><strong>{next.title}</strong>
+              </Link>
+            ) : <span />}
+          </nav>
+        )}
+      </div>
     </article>
   );
 }

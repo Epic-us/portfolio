@@ -222,7 +222,22 @@ export interface Project {
    */
   generateSlug?: boolean | null;
   slug: string;
+  /**
+   * Короткая строка над названием в карточке на главной. На странице проектов вместо неё показываются платформы и статус.
+   */
   eyebrow: string;
+  /**
+   * 1 — первый проект на странице. Чем больше число, тем ниже. Без номера проект встаёт в конец, после пронумерованных.
+   */
+  gridPosition?: number | null;
+  stage: 'live' | 'mvp' | 'prototype' | 'experiment' | 'development';
+  /**
+   * Определяют вкладку на странице проектов: веб и десктоп, мобильные или инфраструктура. Можно выбрать несколько.
+   */
+  platforms?: ('web' | 'telegram' | 'windows' | 'extension' | 'android' | 'ios' | 'server' | 'cli')[] | null;
+  /**
+   * В карточке видны первые две строки — около 140 символов.
+   */
   excerpt: string;
   description?: string | null;
   collapseDescription?: boolean | null;
@@ -532,6 +547,9 @@ export interface ProjectsSelect<T extends boolean = true> {
   generateSlug?: T;
   slug?: T;
   eyebrow?: T;
+  gridPosition?: T;
+  stage?: T;
+  platforms?: T;
   excerpt?: T;
   description?: T;
   collapseDescription?: T;
