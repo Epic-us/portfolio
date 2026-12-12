@@ -44,7 +44,7 @@ export function CoverArt({ cover, className }: { cover: ProjectCover; className?
     <div className={[styles.cover, styles[cover.kind], className].filter(Boolean).join(" ")} aria-hidden="true">
       {cover.kind !== "phones" && <BrowserFrame screen={cover.browser} decorative className={styles.lift} />}
       {cover.kind === "phones" && (
-        <div className={[styles.phones, styles.lift].join(" ")}>
+        <div className={[styles.phoneRow, styles.lift].join(" ")}>
           {cover.phones.map((screen) => <PhoneFrame key={screen.id} screen={screen} decorative />)}
         </div>
       )}
