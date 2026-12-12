@@ -14,6 +14,18 @@ import { SiteSettings } from "@/globals/SiteSettings";
 import { migrations } from "@/migrations";
 
 const filename = fileURLToPath(import.meta.url);
+
+// A forgeable fallback secret would let anyone sign a valid admin session token.
+// The placeholder is allowed only for `next build` and local development; a
+// production server without PAYLOAD_SECRET refuses to start.
+function payloadSecret(): string {
+  const secret = process.env.PAYLOAD_SECRET?.trim();
+  if (secret) return secret;
+  if (process.env.NEXT_PHASE === "phase-production-build" || process.env.NODE_ENV !== "production") {
+    return "build-time-placeholder-not-for-runtime";
+  }
+  throw new Error("PAYLOAD_SECRET is required in production");
+}
 const dirname = path.dirname(filename);
 
 export default buildConfig({
@@ -48,7 +60,7 @@ export default buildConfig({
     defaultLocale: "ru",
     fallback: true,
   },
-  secret: process.env.PAYLOAD_SECRET ?? "build-time-placeholder-change-in-production",
+  secret: payloadSecret(),
   serverURL: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   sharp,
   typescript: {

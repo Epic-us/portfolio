@@ -21,13 +21,18 @@ export const Media: CollectionConfig = {
   upload: {
     staticDir: path.resolve("media"),
     mimeTypes: [
-      "image/*",
+      // No SVG or XML: uploads are served from the admin's origin, and those
+      // formats can carry scripts (stored XSS against the admin session).
+      "image/png",
+      "image/jpeg",
+      "image/webp",
+      "image/gif",
+      "image/avif",
       "application/pdf",
       "application/json",
       "application/yaml",
       "text/yaml",
       "text/plain",
-      "application/xml",
     ],
     imageSizes: [
       { name: "card", width: 960, height: 640, position: "centre" },
