@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emex — путь детали. Концепт</title>
+  <meta name="description" content="Концепт лендинга о логистике автозапчастей Emex. Неофициальный сайт.">
+  <meta name="theme-color" content="#111111">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd20f'/%3E%3Cpath d='M7 7L25 25M25 7L7 25' stroke='%23111' stroke-width='6'/%3E%3C/svg%3E">
+
+  <!-- Шрифты: Oswald — крупный гротеск, Onest — текст, JetBrains Mono — цифры -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Библиотеки из CDN -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js",
+      "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/ScrollTrigger.js",
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.mjs"
+    }
+  }
+  </script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+
+<!-- ============ 0. ПРЕЛОАДЕР ============ -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader__top mono">
+    <span>EMX&nbsp;/&nbsp;TRACK</span>
+    <span data-i18n="pre.label">Загружаем маршрут</span>
+  </div>
+  <div class="preloader__count"><span id="pre-count">000</span><small>%</small></div>
+  <div class="preloader__bar"><i id="pre-bar"></i></div>
+</div>
+
+<!-- ============ НАВИГАЦИЯ ============ -->
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#hero" aria-label="Emex">EMEX<sup>®</sup></a>
+  <nav class="nav__links">
+    <a href="#route" data-i18n="nav.route">Маршрут</a>
+    <a href="#sort" data-i18n="nav.sort">Сортировка</a>
+    <a href="#pickup" data-i18n="nav.pickup">Выдача</a>
+    <a href="#numbers" data-i18n="nav.numbers">Цифры</a>
+    <a href="#services" data-i18n="nav.services">Кому</a>
+  </nav>
+  <div class="nav__right">
+    <div class="lang mono" role="group" aria-label="Language">
+      <button data-lang-btn="ru">RU</button><span>/</span><button data-lang-btn="en">EN</button>
+    </div>
+    <a class="btn btn--small" data-link="search" href="https://emex.ru/" target="_blank" rel="noopener" data-i18n="nav.cta">Найти деталь</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 1. HERO: кран ставит коробку-«X» в слово EMEX ============ -->
+<section class="pin pin--hero" id="hero" data-theme="light">
+  <div class="sticky">
+    <canvas class="stage" id="hero-canvas"></canvas>
+    <div class="hero__overlay">
+      <div class="hero__kicker mono"><span class="dot"></span><span data-i18n="hero.kicker">Логистика автозапчастей</span></div>
+      <div class="hero__note mono">
+        <span>[X]</span> <span data-i18n="hero.note">X — точка назначения</span>
+      </div>
+      <div class="hero__bottom">
+        <h1 class="hero__title display" data-i18n="hero.title">Автозапчасти вовремя<br>по оптовым ценам</h1>
+        <p class="hero__sub" data-i18n="hero.sub"></p>
+      </div>
+      <div class="hero__scroll mono"><span data-i18n="hero.scroll">Листайте</span><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2–5. МАРШРУТ: склад → порт → океан → порт → трасса → сортировка ============ -->
+<section class="pin pin--route" id="route" data-theme="light">
+  <div class="sticky">
+    <div class="route__stage">
+      <canvas class="stage" id="route-canvas"></canvas>
+      <canvas class="stage stage--map" id="map-canvas"></canvas>
+      <div class="route__hud mono">
+        <div><span data-i18n="route.hudLabel">Трекинг</span> EMX-[НОМЕР]</div>
+        <div class="route__hud-stage"><b id="route-stage-num">01</b>/06 · <span id="route-status"></span></div>
+      </div>
+      <div class="route__fade" id="route-fade"></div>
+    </div>
+    <div class="route__panel" data-theme="dark">
+      <div class="routebar mono" id="routebar" aria-hidden="true"><!-- линия маршрута с узлами, js/scenes/route.js --></div>
+      <div class="route__track-wrap">
+        <div class="route__track" id="route-track"><!-- карточки этапов создаются в js/scenes/route.js --></div>
+      </div>
+      <div class="ticker mono" aria-hidden="true"><div class="ticker__inner" id="route-ticker"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. СОРТИРОВКА ============ -->
+<section class="pin pin--sort" id="sort" data-theme="dark">
+  <div class="sticky">
+    <div class="sort__grid">
+      <div class="sort__text">
+        <p class="kicker mono" data-i18n="sort.kicker"></p>
+        <h2 class="display h2" data-i18n="sort.title"></h2>
+        <p class="lead" data-i18n="sort.text"></p>
+        <div class="sort__counter">
+          <span class="mono big-num" id="sort-count">000 000</span>
+          <span class="mono label" data-i18n="sort.counterLabel"></span>
+        </div>
+      </div>
+      <div class="sort__visual">
+        <svg id="conveyor" viewBox="0 0 800 520" aria-hidden="true"></svg>
+        <ol class="sort__steps mono">
+          <li data-step="0"><i>01</i><span data-i18n="sort.step1"></span></li>
+          <li data-step="1"><i>02</i><span data-i18n="sort.step2"></span></li>
+          <li data-step="2"><i>03</i><span data-i18n="sort.step3"></span></li>
+        </ol>
+        <p class="sort__lab" data-i18n="sort.lab"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. ПУНКТ ВЫДАЧИ: серия кадров с одного ракурса ============ -->
+<section class="pin pin--pickup" id="pickup" data-theme="dark">
+  <div class="sticky">
+    <div class="frames" id="frames">
+      <!-- Положите файлы в assets/ — они подхватятся автоматически. Пока их нет, видна заглушка. -->
+      <figure class="frame"><div class="ph ph--dawn"><span data-i18n="pick.ph1"></span></div><img src="assets/pickup-01.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></figure>
+      <figure class="frame"><div class="ph ph--day"><span data-i18n="pick.ph2"></span></div><img src="assets/pickup-02.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></figure>
+      <figure class="frame"><div class="ph ph--noon"><span data-i18n="pick.ph3"></span></div><img src="assets/pickup-03.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></figure>
+      <figure class="frame"><div class="ph ph--eve"><span data-i18n="pick.ph4"></span></div><img src="assets/pickup-04.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></figure>
+    </div>
+    <div class="pickup__head">
+      <p class="kicker mono" data-i18n="pick.kicker"></p>
+      <h2 class="display h2" data-i18n="pick.title"></h2>
+    </div>
+    <div class="pickup__clock mono">
+      <span class="pickup__time" id="pick-time">06:00</span>
+      <span class="label" data-i18n="pick.clockLabel"></span>
+    </div>
+    <div class="pickup__card" id="pick-card">
+      <div class="mono pickup__card-top"><span id="pick-idx">01</span>/04 <b class="chip" id="pick-status"></b></div>
+      <p id="pick-caption"></p>
+      <div class="pickup__progress"><i id="pick-progress"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. ЦИФРЫ + параллакс вырезанных PNG ============ -->
+<section class="numbers" id="numbers" data-theme="yellow">
+  <div class="numbers__head">
+    <p class="kicker mono" data-i18n="num.kicker"></p>
+    <h2 class="display h1" data-i18n="num.title"></h2>
+  </div>
+  <div class="cutouts" aria-hidden="true">
+    <figure class="cutout cutout--a" data-speed="-0.25"><div class="ph ph--cut"><span data-i18n="num.ph1"></span></div><img src="assets/cutout-forklift.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></figure>
+    <figure class="cutout cutout--b" data-speed="0.18"><div class="ph ph--cut"><span data-i18n="num.ph2"></span></div><img src="assets/cutout-truck.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></figure>
+    <figure class="cutout cutout--c" data-speed="-0.4"><div class="ph ph--cut"><span data-i18n="num.ph3"></span></div><img src="assets/cutout-box.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></figure>
+  </div>
+  <div class="numbers__grid">
+    <div class="num"><span class="num__v mono" data-count="1900">0</span><span class="num__l" data-i18n="num.n1"></span></div>
+    <div class="num"><span class="num__v mono" data-count="120">0</span><span class="num__l" data-i18n="num.n2"></span></div>
+    <div class="num"><span class="num__v mono"><span data-count="47">0</span><small data-i18n="num.unit3"></small></span><span class="num__l" data-i18n="num.n3"></span></div>
+    <div class="num"><span class="num__v mono"><span data-count="0">0</span><small data-i18n="num.unit4"></small></span><span class="num__l" data-i18n="num.n4"></span></div>
+  </div>
+</section>
+
+<!-- ============ 9. УСЛУГИ: крупная типографика + чертежи ============ -->
+<section class="services" id="services" data-theme="light">
+  <div class="services__head">
+    <p class="kicker mono" data-i18n="svc.kicker"></p>
+    <h2 class="display h2" data-i18n="svc.title"></h2>
+  </div>
+  <div class="services__list" id="services-list">
+    <!-- 4 строки создаются в js/scenes/services.js (тексты — в i18n.js, ключи svc.N.*) -->
+  </div>
+</section>
+
+<!-- ============ ДОВЕРИЕ ============ -->
+<section class="trust" data-theme="dark">
+  <div class="trust__grid">
+    <div class="trust__item"><i class="mono">A</i><h3 data-i18n="trust.1.t"></h3><p data-i18n="trust.1.d"></p></div>
+    <div class="trust__item"><i class="mono">B</i><h3 data-i18n="trust.2.t"></h3><p data-i18n="trust.2.d"></p></div>
+    <div class="trust__item"><i class="mono">C</i><h3 data-i18n="trust.3.t"></h3><p data-i18n="trust.3.d"></p></div>
+  </div>
+</section>
+
+<!-- ============ 10. ФИНАЛ: крюк с коробкой + кнопка ============ -->
+<section class="cta" id="cta" data-theme="yellow">
+  <div class="cta__text">
+    <h2 class="display h1" data-i18n="cta.title"></h2>
+    <p class="lead" data-i18n="cta.sub"></p>
+    <div class="cta__btns">
+      <a class="btn btn--dark" data-link="search" href="https://emex.ru/" target="_blank" rel="noopener" data-i18n="cta.btn"></a>
+      <a class="btn btn--ghost" data-link="suppliers" href="https://emex.ru/about" target="_blank" rel="noopener" data-i18n="cta.btn2"></a>
+    </div>
+  </div>
+  <div class="cta__hook" id="cta-hook" aria-hidden="true"><!-- SVG крюка рисуется в js/scenes/cta.js --></div>
+</section>
+
+</main>
+
+<footer class="footer" data-theme="dark">
+  <div class="footer__badge mono" data-i18n="foot.concept">Концепт. Неофициальный сайт</div>
+  <p class="footer__note" data-i18n="foot.note"></p>
+  <div class="footer__brand display">EMEX</div>
+</footer>
+
+</body>
+</html>
