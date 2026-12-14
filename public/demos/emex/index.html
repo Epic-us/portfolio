@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/demos/emex/style.css">
 
   <!-- Библиотеки из CDN -->
   <script type="importmap">
@@ -27,7 +27,7 @@
     }
   }
   </script>
-  <script type="module" src="main.js"></script>
+  <script type="module" src="/demos/emex/main.js"></script>
 </head>
 <body>
 
@@ -131,11 +131,10 @@
 <section class="pin pin--pickup" id="pickup" data-theme="dark">
   <div class="sticky">
     <div class="frames" id="frames">
-      <!-- Положите файлы в assets/ — они подхватятся автоматически. Пока их нет, видна заглушка. -->
-      <figure class="frame"><div class="ph ph--dawn"><span data-i18n="pick.ph1"></span></div><img src="assets/pickup-01.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></figure>
-      <figure class="frame"><div class="ph ph--day"><span data-i18n="pick.ph2"></span></div><img src="assets/pickup-02.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></figure>
-      <figure class="frame"><div class="ph ph--noon"><span data-i18n="pick.ph3"></span></div><img src="assets/pickup-03.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></figure>
-      <figure class="frame"><div class="ph ph--eve"><span data-i18n="pick.ph4"></span></div><img src="assets/pickup-04.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></figure>
+      <figure class="frame"><div class="ph ph--dawn"><span data-i18n="pick.ph1"></span></div></figure>
+      <figure class="frame"><div class="ph ph--day"><span data-i18n="pick.ph2"></span></div></figure>
+      <figure class="frame"><div class="ph ph--noon"><span data-i18n="pick.ph3"></span></div></figure>
+      <figure class="frame"><div class="ph ph--eve"><span data-i18n="pick.ph4"></span></div></figure>
     </div>
     <div class="pickup__head">
       <p class="kicker mono" data-i18n="pick.kicker"></p>
@@ -160,9 +159,9 @@
     <h2 class="display h1" data-i18n="num.title"></h2>
   </div>
   <div class="cutouts" aria-hidden="true">
-    <figure class="cutout cutout--a" data-speed="-0.25"><div class="ph ph--cut"><span data-i18n="num.ph1"></span></div><img src="assets/cutout-forklift.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></figure>
-    <figure class="cutout cutout--b" data-speed="0.18"><div class="ph ph--cut"><span data-i18n="num.ph2"></span></div><img src="assets/cutout-truck.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></figure>
-    <figure class="cutout cutout--c" data-speed="-0.4"><div class="ph ph--cut"><span data-i18n="num.ph3"></span></div><img src="assets/cutout-box.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></figure>
+    <figure class="cutout cutout--a" data-speed="-0.25"><div class="ph ph--cut"><span data-i18n="num.ph1"></span></div></figure>
+    <figure class="cutout cutout--b" data-speed="0.18"><div class="ph ph--cut"><span data-i18n="num.ph2"></span></div></figure>
+    <figure class="cutout cutout--c" data-speed="-0.4"><div class="ph ph--cut"><span data-i18n="num.ph3"></span></div></figure>
   </div>
   <div class="numbers__grid">
     <div class="num"><span class="num__v mono" data-count="1900">0</span><span class="num__l" data-i18n="num.n1"></span></div>

@@ -894,7 +894,8 @@ a {
 
   .site-header { flex-wrap: wrap; gap: 16px; padding-block: 18px; }
   .brand-name { font-size: 14px; }
-  .site-nav { width: 100%; justify-content: space-between; gap: 12px; }
+  .site-nav { width: 100%; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .site-nav a { white-space: nowrap; }
 
   .hero {
     padding-block: 60px 50px;
@@ -1008,6 +1009,11 @@ a {
   .diagram-modal {
     padding: 60px 15px 20px;
   }
+}
+
+@media (max-width: 400px) {
+  .site-nav { font-size: 12px; gap: 6px; }
+  .site-nav .nav-cta { padding: 9px 6px; gap: 3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
