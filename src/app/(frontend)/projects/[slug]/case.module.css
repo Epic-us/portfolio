@@ -422,3 +422,56 @@
     justify-content: flex-start;
   }
 }
+
+/* ---------- Версии внутри одного кейса ---------- */
+.variantHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px 28px;
+  margin-bottom: 24px;
+}
+
+.variantHead > div {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.variantHead h3 {
+  margin: 0 0 8px;
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.variantHead p {
+  max-width: 68ch;
+  margin: 0;
+  color: #bdcbc2;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.variantStack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+}
+
+.variantStack li {
+  padding: 3px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+.variantMore {
+  margin-top: 24px;
+}

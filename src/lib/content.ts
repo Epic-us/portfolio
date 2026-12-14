@@ -1,6 +1,7 @@
 import config from "@payload-config";
 import { getPayload } from "payload";
 import { getClockScreens } from "@/lib/clock-screens";
+import { emexPreviewScreens } from "@/lib/project-variants";
 import { fallbackProjects } from "@/lib/fallback-data";
 import { defaultProjectStage, isProjectPlatform, isProjectStage, stageInfo } from "@/lib/project-taxonomy";
 import type { ArtifactType, PortfolioProject, ProjectScreen, SiteProfile } from "@/lib/types";
@@ -54,7 +55,9 @@ function formatProjectCopy(project: PortfolioProject): PortfolioProject {
     problem: displayCopy(project.problem),
     solution: displayCopy(project.solution),
     role: displayCopy(project.role),
-    previewScreens: project.slug === "tgshop" ? tgshopPreviewScreens : gallery.previewScreens,
+    previewScreens: project.slug === "tgshop" ? tgshopPreviewScreens
+      : project.slug === "emex" ? emexPreviewScreens
+      : gallery.previewScreens,
     screens: gallery.screens?.map((screen) => ({
       ...screen,
       caption: screen.caption && displayCopy(screen.caption),

@@ -7,6 +7,7 @@ import { BrowserFrame, CoverArt, PhoneFrame } from "@/components/device-frames";
 import { getProject, getProjects } from "@/lib/content";
 import { isPortrait, projectCover, projectScreens } from "@/lib/project-cover";
 import { platformLabel, projectGroups, projectGroupsOf, stageInfo } from "@/lib/project-taxonomy";
+import { getProjectVariants, type ProjectVariant } from "@/lib/project-variants";
 import type { ProjectScreen } from "@/lib/types";
 import styles from "./case.module.css";
 
@@ -49,6 +50,62 @@ function ScreenFigure({ screen, phone }: { screen: ProjectScreen; phone: boolean
   );
 }
 
+function ScreenGrid({ screens }: { screens: ProjectScreen[] }) {
+  const groups = [
+    { key: "phones", phone: true, items: screens.filter(isPortrait) },
+    { key: "desktop", phone: false, items: screens.filter((screen) => !isPortrait(screen)) },
+  ]
+    .filter((item) => item.items.length)
+    .sort((a, b) => screens.indexOf(a.items[0]) - screens.indexOf(b.items[0]));
+
+  return groups.map((item) => (
+    <div key={item.key} className={item.phone ? styles.phoneGrid : styles.desktopGrid}>
+      {item.items.map((screen) => <ScreenFigure key={screen.id} screen={screen} phone={item.phone} />)}
+    </div>
+  ));
+}
+
+function Description({ text, collapsed, closedLabel = "Развернуть описание" }: { text: string; collapsed: boolean; closedLabel?: string }) {
+  if (!collapsed) return <p className={styles.description}>{text}</p>;
+  return (
+    <details className={styles.details}>
+      <summary>
+        <span className={styles.closed}>{closedLabel}</span>
+        <span className={styles.open}>Свернуть описание</span>
+        <ChevronDown size={18} aria-hidden="true" />
+      </summary>
+      <p className={styles.description}>{text}</p>
+    </details>
+  );
+}
+
+function VariantSection({ variant, primary }: { variant: ProjectVariant; primary: boolean }) {
+  const titleId = `${variant.id}-title`;
+  return (
+    <section className={styles.slot} id={variant.id} aria-labelledby={titleId}>
+      <h2>{variant.label}</h2>
+      <div className={styles.variantHead}>
+        <div>
+          <h3 id={titleId}>{variant.title}</h3>
+          <p>{variant.summary}</p>
+          <ul className={styles.variantStack} aria-label="Стек">
+            {variant.skills.map((skill) => <li key={skill}>{skill}</li>)}
+          </ul>
+        </div>
+        <a className={`${styles.button} ${primary ? styles.primary : ""}`} href={variant.demoUrl} rel="noreferrer" target="_blank">
+          <ExternalLink size={16} aria-hidden="true" /> Открыть демо
+        </a>
+      </div>
+      {variant.screens.length > 0 && <ScreenGrid screens={variant.screens} />}
+      {variant.description && (
+        <div className={styles.variantMore}>
+          <Description text={variant.description} collapsed closedLabel="Как сделано" />
+        </div>
+      )}
+    </section>
+  );
+}
+
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const [project, projects] = await Promise.all([getProject(slug), getProjects()]);
@@ -57,15 +114,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const stage = stageInfo(project.stage);
   const cover = projectCover(project);
   const group = projectGroups.find((item) => item.value === projectGroupsOf(project.platforms)[0]);
-  const screens = projectScreens(project);
-  const phoneScreens = screens.filter(isPortrait);
-  const desktopScreens = screens.filter((screen) => !isPortrait(screen));
-  const screenGroups = [
-    { key: "phones", phone: true, items: phoneScreens },
-    { key: "desktop", phone: false, items: desktopScreens },
-  ]
-    .filter((item) => item.items.length)
-    .sort((a, b) => screens.indexOf(a.items[0]) - screens.indexOf(b.items[0]));
+  const variants = getProjectVariants(project);
+  const hasVariants = variants.length > 0;
+  const screens = hasVariants ? [] : projectScreens(project);
+  const description = hasVariants ? undefined : project.description;
 
   const story = [
     { key: "problem", title: "Задача", text: project.problem },
@@ -75,9 +127,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   const sections = [
     { id: "story", label: "Задача и решение", show: story.length > 0 },
+    ...variants.map((variant) => ({ id: variant.id, label: variant.label, show: true })),
     { id: "screens", label: "Экраны", show: screens.length > 0 },
     { id: "artifacts", label: "Артефакты", show: project.artifacts.length > 0 },
-    { id: "details", label: "Подробнее", show: Boolean(project.description) },
+    { id: "details", label: "Подробнее", show: Boolean(description) },
   ].filter((item) => item.show);
 
   const index = projects.findIndex((item) => item.slug === project.slug);
@@ -102,7 +155,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </div>
             <h1>{project.title}</h1>
             <p className={styles.lead}>{project.excerpt}</p>
-            {(project.demoUrl || project.repoUrl) && (
+            {hasVariants ? (
+              <div className={styles.buttons}>
+                {variants.map((variant, variantIndex) => (
+                  <a key={variant.id} className={`${styles.button} ${variantIndex === 0 ? styles.primary : ""}`} href={variant.demoUrl} rel="noreferrer" target="_blank">
+                    <ExternalLink size={16} aria-hidden="true" /> {variant.label}
+                  </a>
+                ))}
+              </div>
+            ) : (project.demoUrl || project.repoUrl) && (
               <div className={styles.buttons}>
                 {project.demoUrl && (
                   <a className={`${styles.button} ${styles.primary}`} href={project.demoUrl} rel="noreferrer" target="_blank">
@@ -147,14 +208,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </section>
         )}
 
+        {variants.map((variant, variantIndex) => (
+          <VariantSection key={variant.id} variant={variant} primary={variantIndex === 0} />
+        ))}
+
         {screens.length > 0 && (
           <section className={styles.slot} id="screens" aria-labelledby="screens-title">
             <h2 id="screens-title">Экраны</h2>
-            {screenGroups.map((item) => (
-              <div key={item.key} className={item.phone ? styles.phoneGrid : styles.desktopGrid}>
-                {item.items.map((screen) => <ScreenFigure key={screen.id} screen={screen} phone={item.phone} />)}
-              </div>
-            ))}
+            <ScreenGrid screens={screens} />
           </section>
         )}
 
@@ -167,19 +228,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </section>
         )}
 
-        {project.description && (
+        {description && (
           <section className={styles.slot} id="details" aria-labelledby="details-title">
             <h2 id="details-title">Подробнее</h2>
-            {project.collapseDescription ? (
-              <details className={styles.details}>
-                <summary>
-                  <span className={styles.closed}>Развернуть описание</span>
-                  <span className={styles.open}>Свернуть описание</span>
-                  <ChevronDown size={18} aria-hidden="true" />
-                </summary>
-                <p className={styles.description}>{project.description}</p>
-              </details>
-            ) : <p className={styles.description}>{project.description}</p>}
+            <Description text={description} collapsed={Boolean(project.collapseDescription)} />
           </section>
         )}
 
